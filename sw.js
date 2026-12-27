@@ -2,8 +2,8 @@
 'use strict';
 const ROOT = self.registration.scope;
 const PREFIX = 'between-takes-offline:' + new URL(ROOT).pathname + ':';
-const CACHE = PREFIX + '243bfc0173c03590';
-const BOOK = new Map(([["index.html",15715,"188358cc6eb32b68"],
+const CACHE = PREFIX + 'a5a8d7fc4fe45484';
+const BOOK = new Map(([["index.html",15715,"88bfdde452d0be1d"],
 ["manifest.webmanifest",714,"33aa42b44bdfc4dd"],
 ["install.js",9259,"caa35103bb7c9e80"],
 ["install.css",7217,"a3397fdf9fd03534"],
@@ -58,7 +58,8 @@ const BOOK = new Map(([["index.html",15715,"188358cc6eb32b68"],
 ["media/fx_step.33fa10b67586e1a8.mp3",10283,"33fa10b67586e1a8"],
 ["media/fx_thunder.59d5e79c6bae6bee.mp3",51505,"59d5e79c6bae6bee"],
 ["media/fx_waves.3db37111600a8718.mp3",266283,"3db37111600a8718"],
-["media/game.45f5962e3b535e6f.js",483830,"45f5962e3b535e6f"],
+["media/game.f572deed225f69c9.js",508522,"f572deed225f69c9"],
+["media/gifts.45114e818986fa20.jpg",333413,"45114e818986fa20"],
 ["media/haeun.161ebe1bd614b910.jpg",156563,"161ebe1bd614b910"],
 ["media/haeun2.06a929930c133890.jpg",174564,"06a929930c133890"],
 ["media/haeun3.ddb75a0e32c31248.jpg",151996,"ddb75a0e32c31248"],
@@ -253,7 +254,7 @@ const BOOK = new Map(([["index.html",15715,"188358cc6eb32b68"],
 ["media/roof.a5dfa593d1be1722.jpg",223659,"a5dfa593d1be1722"],
 ["media/skybar.e88c0b0980d51d1e.jpg",106845,"e88c0b0980d51d1e"],
 ["media/studio.74024ac8d436b4ee.jpg",240384,"74024ac8d436b4ee"],
-["media/style.1fa5bd075e8a749f.css",110220,"1fa5bd075e8a749f"],
+["media/style.2fd02be5265c612c.css",116533,"2fd02be5265c612c"],
 ["media/theme.c193a05335ed4c4b.mp3",1164188,"c193a05335ed4c4b"],
 ["media/theme_doy.24ecb81bfa8f9715.mp3",252386,"24ecb81bfa8f9715"],
 ["media/theme_haeun.0981f49a3806059a.mp3",252386,"0981f49a3806059a"],

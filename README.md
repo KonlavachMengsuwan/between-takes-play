@@ -22,6 +22,18 @@ Open the link on a phone or laptop. You can play without signing in or installin
   <strong>Scan to play on your phone</strong>
 </p>
 
+## Give a gift
+
+Try **Unspoken Feelings → Mira → Petal by petal**. When the first conversation opens, choose **Give a gift**. Look for the little hint above the nine illustrated gifts. Pick one to preview it, then choose a card, write your own note or let the gift speak for itself.
+
+| Where you play | What happens next |
+| --- | --- |
+| **Standalone date** | See your partner’s reaction and a message at the end of the date. Replay with a different gift without changing your saved story. |
+| **Story** | Look for **Give a gift** during quiet moments or under **Interact**. You can give one per person per episode. If you opened a date from the story, choose **Remember & return** to keep it. |
+| **Journal and phone** | Revisit your gifts in **Journal → Bonds**. Check **Phone → Chats** in a later episode. Some gifts turn up again in Busan. |
+
+The optional gifts cost nothing and give no relationship points. Your conversations and promises still shape the ending. Your personal notes stay with your save and are included when you export a profile.
+
 ## Install and play offline
 
 Open [Between Takes](https://konlavachmengsuwan.github.io/between-takes-play/) in your phone’s browser. Tap **Install app** on the title screen for help, or use your browser’s menu.
@@ -34,6 +46,8 @@ Open [Between Takes](https://konlavachmengsuwan.github.io/between-takes-play/) i
 **Before going offline**, open the new icon once while connected. Keep the game open until the title screen says **Ready offline**. You can play while the stories, illustrations, voices and music download (about 28 MB). If the download pauses, reconnect and tap the status to retry.
 
 **Keep your story.** Progress stays on your device. Some phones keep browser and home-screen saves separate. To move a profile, use **Journal → Saves → Export** in the original game. Open the profile menu on the app’s title screen and choose **Import**. Back up your progress before clearing site data or removing the app.
+
+**Already installed?** Open the game online and give it a moment to update. Close all Between Takes tabs and windows, then reopen it. You can keep your existing saves.
 
 ## Share the posters
 

@@ -1571,3 +1571,68 @@ dialog.handset.onCall{background:linear-gradient(150deg,#30233c,#1d172b 70%);--m
 .inkPaused .btWeather>i,.inkPaused .btWeather>i::after,.inkPaused .btWeather::before{animation-play-state:paused}
 .still .btWeather{display:none}
 @media(prefers-reduced-motion:reduce){.btWeather{display:none}}
+
+/* A florist's display, a folded card and the handover. */
+.gfArt{display:block;flex:none;width:48px;aspect-ratio:1;border-radius:12px;background-size:301% 301%;background-repeat:no-repeat;box-shadow:inset 0 0 0 1px #fff3e522}
+.gfSlot:empty{display:none}
+.gfSlot{margin-top:14px}
+.gfSlot .gfOpen,.usReplies button.gfOpen,.usFoot button.gfOpen,.gfJournal,.gfReceipt{border-radius:40px;padding:8px 16px;min-height:42px;border:1px solid #ffc7d778;background:linear-gradient(112deg,#583349f5,#392239eb);color:#ffd4de;font-size:14px;line-height:1.28;gap:7px}
+.gfSlot .gfOpen:hover,.usFoot button.gfOpen:hover,.gfJournal:hover{border-color:var(--rose);background:#592e4a}
+.gfReceipt,.gfJournal{display:inline-flex;align-items:center;font-size:13px;padding:5px 13px 5px 6px}
+.gfReceipt .gfArt{width:30px;border-radius:50%}
+.gfJournal .gfReceipt{background:none;border:none;padding:0;min-height:auto}
+.usFoot button.gfOpen,.usFoot .gfReceipt{padding:5px 10px;font-size:12px;min-height:39px;white-space:nowrap;margin:0}
+.usFoot:has(.gfOpen)>span:not(.gfReceipt),.usFoot:has(.gfReceipt)>span:not(.gfReceipt){flex:1}
+.gfLater,.gfAlbum>button,.gfAlbum>div:not(.mini){display:flex;align-items:center;gap:13px;justify-content:flex-start;text-align:left;width:100%;margin-top:10px;padding:10px 12px;border:1px solid #edc3d934;border-radius:15px;background:#ffffff09;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+.gfAlbum{margin-top:20px}.gfAlbum small,.gfAlbum em,.gfLater b{display:block}.gfAlbum small{color:var(--faint);font-size:13px;font-weight:500}.gfAlbum em,.gfLater b{font-style:normal;color:var(--rose);font-size:12px}.gfAlbum svg{margin-left:auto}
+.gfAlbum>button:hover{background:#ffffff17}
+.gfLater{max-width:480px;margin:12px auto 0;background:#241833d9;color:var(--ivory);text-shadow:none}
+.gfMemento{margin:0 auto 17px;text-align:center;padding:15px;border-radius:16px;background:#fff0e4;color:#552743;overflow-wrap:anywhere}
+.gfMemento .gfArt{width:96px;margin:0 auto 8px}.gfMemento p{font:italic 600 21px/1.2 var(--serif);margin:7px 0 0}
+dialog.giftPanel{width:min(490px,94vw);max-height:92dvh;background:radial-gradient(ellipse at 83% 0%,#62385255,transparent 58%),linear-gradient(156deg,#37283f,#211a30 87%)}
+.giftPanel .modalTop{padding:15px 23px;background:#35263e}
+.giftPanel .modalTop h2{font-size:clamp(28px,6.8vw,36px)}
+.giftPanel .modalBody{padding:15px 23px 20px}
+.gfHint,.gfCaption{color:#f4dce4;font-size:14px}.gfCaption{font-size:12px;color:var(--faint);text-align:center;margin:13px 0 0}.gfGiven .gfCaption{margin-bottom:15px}
+.gfGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px auto 0;max-width:min(100%,52dvh)}
+.gfTile{display:block;overflow:hidden;border:1px solid #ffe4d42b;border-radius:16px;background:#fff2eb0a;font-size:13px;line-height:1.25;color:#ffeae1}
+.gfTile .gfArt{width:100%;border-radius:0}
+.gfTile>span+span{display:block;padding:9px 1px}
+.gfTile:hover,.gfTile:focus-visible{border-color:#ffd2b8;background:#79485f59;transform:translateY(-2px)}
+.gfDetail{display:flex;gap:17px;align-items:center;margin-bottom:16px}.gfDetail .gfArt{width:min(29vw,122px);border:1px solid #faccae66;border-radius:18px}
+.gfDetail h3{font-size:clamp(25px,6vw,32px)}
+.gfChange{font-size:13px;color:var(--rose);min-height:40px;gap:6px}
+.gfNotes{display:grid;gap:7px;margin:8px 0 12px}
+.gfNotes button{justify-content:flex-start;text-align:left;font-size:14px;border:1px solid var(--hair);background:#ffdfeb06;line-height:1.35;padding:9px 13px;border-radius:14px;min-height:44px}
+.gfNotes svg{opacity:0}
+.gfNotes button[aria-pressed=true]{color:#ffe0e4;background:#80405a66;border-color:var(--rose)}
+.gfNotes [aria-pressed=true] svg{opacity:1}
+.gfCustom{color:var(--faint);display:block;font-size:13px}
+.gfCustom input[type=text]{display:block;width:100%;font-size:16px;padding:11px 12px;margin:5px 0 16px;line-height:1.45;min-width:0;color:var(--ivory)}
+.gfCustom input::placeholder{color:#cec1ce;font-size:14px}
+.gfScene{isolation:isolate;position:relative;display:flex;align-items:flex-end;justify-content:center;height:clamp(150px,32dvh,285px);overflow:hidden;border-radius:18px;background:#191325}
+.gfPlace{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.67;filter:blur(3px)}
+.gfPortrait{height:100%;max-width:85%;object-fit:cover;mask-image:linear-gradient(90deg,transparent,#000 17%,#000 85%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 17%,#000 85%,transparent)}
+.gfScene .gfArt{position:absolute;bottom:8%;right:9%;width:min(26%,14dvh);transform:rotate(6deg);border:3px solid #ffecd7;box-shadow:0 6px 21px #1f0a2e8c}
+.gfPaper{position:relative;background:#ffeddb;color:#58253f;font:italic 600 21px/1.25 var(--serif);text-align:center;margin:-13px auto 0;width:91%;border-radius:4px;padding:7px 14px;box-shadow:0 6px 16px #21152c45}
+.giftPanel .gfReaction{font:500 clamp(20px,5.6vw,24px)/1.22 var(--serif);margin-top:16px;text-align:center;text-wrap:pretty}
+@media (prefers-reduced-motion:no-preference){
+ body:not(.still) .gfScene .gfArt{animation:gfOffer .65s cubic-bezier(.15,.83,.26,1.08) both}
+ body:not(.still) .gfPaper,body:not(.still) .gfReaction{animation:rise .36s .2s ease-out both}
+}
+@keyframes gfOffer{from{transform:translate(-72%,130%) rotate(-12deg);opacity:0}}
+@media(max-width:680px){
+ .giftPanel .modalTop{padding:10px 15px}.giftPanel .modalBody{padding:13px 14px 16px}
+ .gfGrid{gap:7px;margin-top:12px}.gfTile{font-size:clamp(11px,3vw,13px);border-radius:12px}
+ .gfHint,.gfNotes button{font-size:13px}.gfCaption{margin-top:10px}
+ .usReplies button.gfOpen,.usFoot button.gfOpen,.usFoot .gfReceipt{font-size:12px;min-height:40px;gap:5px}
+ .usFoot:has(.gfOpen)>span:not(.gfReceipt),.usFoot:has(.gfReceipt)>span:not(.gfReceipt){display:none}
+ .usFoot .gfReceipt{display:inline-flex;font-size:11px;white-space:normal;padding:3px 8px}
+ .gfLater{font-size:13px;padding:7px 9px;margin-top:7px;gap:8px}
+ .reply .gfArt{width:40px}
+}
+@media(max-height:500px){
+ .gfGrid{max-width:none}.gfTile{display:flex;align-items:center;gap:6px;font-size:11px;line-height:1.1;justify-content:flex-start;border-radius:9px}
+ .gfTile .gfArt{width:32%}.giftPanel .modalTop{padding:5px 16px}
+ .giftPanel .modalBody{padding:10px 14px 14px}.gfLater{padding:5px 9px;font-size:12px}.gfLater .gfArt{width:34px}
+}
