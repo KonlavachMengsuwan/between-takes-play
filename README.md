@@ -1,6 +1,6 @@
 # Between Takes
 
-**3.6 · Before You Say Goodbye** &nbsp; / &nbsp; An interactive romance by **Konlavach Mengsuwan**
+**3.7 · Are You Home Yet?** &nbsp; / &nbsp; An interactive romance by **Konlavach Mengsuwan**
 
 [![An illustrated couple against the Seoul skyline at dusk. Select the cover to play Between Takes.](preview.jpg)](https://konlavachmengsuwan.github.io/between-takes-play/)
 
@@ -12,6 +12,7 @@ Open the link on a phone or laptop. You can play without signing in or installin
 
 | Start here | The story |
 | --- | --- |
+| **Are You Home Yet?** | Pick a person, share an ordinary day together and see what changes tomorrow. Start with **Jiho → Dating** for an evening in the rain. |
 | **Before You Say Goodbye** | Plan a full date with any of the six leads. Start with **Jiho → Table for two** on a rainy evening in Seoul. |
 | **Start story** | Choose your style, career and dating preferences. Follow a recording from Seoul to Bangkok. |
 | **Start in Busan** | Choose what happened a year ago, then find out who is waiting at the station. |
@@ -23,6 +24,32 @@ Open the link on a phone or laptop. You can play without signing in or installin
   <br>
   <strong>Scan to play on your phone</strong>
 </p>
+
+## Are You Home Yet? · 잘 들어갔어?
+
+Jiho says there’s room for two under the umbrella. It takes you all the way home to notice one of his sleeves is soaked.
+
+<p align="center">
+  <img src="stills/couple-life.jpg" width="31%" alt="Six characters on the Couple Life screen">
+  <img src="stills/cooking.jpg" width="31%" alt="Choosing toppings for tteokbokki with Jiho">
+  <img src="stills/umbrella.jpg" width="31%" alt="A quiet look under a clear umbrella in the rain">
+</p>
+
+**Try it in a few minutes.** Choose **Are You Home Yet? → Jiho → Dating → Choose from 10 activities → Cooking together**. Pick two toppings, taste the sauce and decide who gets the last bite. Afterward, share the umbrella if you like. Ask him to call tomorrow and tap **Keep this day**. Start another day with Jiho to find out whether he remembered.
+
+| An ordinary day | What you can do |
+| --- | --- |
+| Grocery shopping · Cooking together | Choose two fruits or adjust the heat on a pan of tteokbokki. |
+| Decorating at home · Movie night | Arrange a shelf or rewrite the ending of a film. |
+| A slow morning · A day of care | Make a drink or put together a tray for someone who’s exhausted. |
+| Karaoke for two · Photo booth | Sing in harmony or pose twice and download your photo strip. |
+| Matching looks · A late-night drive | Style an outfit or choose the soundtrack for the road. |
+
+Every person keeps their own history. Pick **Just met**, **Dating** or **Friends** on the first day. Trust, attraction, intimacy, chemistry, compatibility and commitment develop through your choices. A nickname needs your agreement. Both people can slow down. If you ask for space, the next move is yours.
+
+**In a story**, look for **Couple Life** on the in-game phone or in the journal during a quiet moment. You can save one shared day per eligible episode. Story memories travel with your saves and Undo. Days started on the title screen belong to the current profile and leave the main story untouched.
+
+**In the scrapbook**, open **Couple Life** to revisit your days and save an illustration. Messages and calls happen in the game. Your next day starts when you choose it.
 
 ## Before You Say Goodbye
 
@@ -104,7 +131,7 @@ Open [Between Takes](https://konlavachmengsuwan.github.io/between-takes-play/) i
 | [iPhone or iPad](https://support.apple.com/guide/iphone/open-as-web-app-iphea86e5236/ios) | In Safari, tap **Share → Add to Home Screen**. Turn on **Open as Web App** if shown, then tap **Add**. |
 | [Android](https://support.google.com/chrome/answer/9658361?co=GENIE.Platform%3DAndroid&hl=en) | In Chrome, tap **⋮ → Install and create shortcut → Install**. Some versions show **Add to Home screen** first. |
 
-**Before going offline**, open the new icon once while connected. Keep the game open until the title screen says **Ready offline**. You can play while the stories, illustrations, voices and music download (about 33 MB). If the download pauses, reconnect and tap the status to retry.
+**Before going offline**, open the new icon once while connected. Keep the game open until the title screen says **Ready offline**. You can play while the stories, illustrations, voices and music download (about 38 MB). If the download pauses, reconnect and tap the status to retry.
 
 **Keep your story.** Progress stays on your device. Some phones keep browser and home-screen saves separate. To move a profile, use **Journal → Saves → Export** in the original game. Open the profile menu on the app’s title screen and choose **Import**. Back up your progress before clearing site data or removing the app.
 
