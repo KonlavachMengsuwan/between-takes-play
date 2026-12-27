@@ -1,6 +1,6 @@
 # Between Takes
 
-**3.5 · Falling for You** &nbsp; / &nbsp; An interactive romance by **Konlavach Mengsuwan**
+**3.6 · Before You Say Goodbye** &nbsp; / &nbsp; An interactive romance by **Konlavach Mengsuwan**
 
 [![An illustrated couple against the Seoul skyline at dusk. Select the cover to play Between Takes.](preview.jpg)](https://konlavachmengsuwan.github.io/between-takes-play/)
 
@@ -12,6 +12,7 @@ Open the link on a phone or laptop. You can play without signing in or installin
 
 | Start here | The story |
 | --- | --- |
+| **Before You Say Goodbye** | Plan a full date with any of the six leads. Start with **Jiho → Table for two** on a rainy evening in Seoul. |
 | **Start story** | Choose your style, career and dating preferences. Follow a recording from Seoul to Bangkok. |
 | **Start in Busan** | Choose what happened a year ago, then find out who is waiting at the station. |
 | **Falling for You** | Pick a character, choose **New spark**, **In love** or **Friends**, then try an activity or tap **Surprise me**. |
@@ -22,6 +23,30 @@ Open the link on a phone or laptop. You can play without signing in or installin
   <br>
   <strong>Scan to play on your phone</strong>
 </p>
+
+## Before You Say Goodbye
+
+A little blue paper star falls out of Jiho’s hand. He laughs it off. Half an hour earlier, he was still trying to find the words to write on it.
+
+<p align="center">
+  <img src="stills/first-sight.jpg" width="31%" alt="Jiho drops a paper star when he sees you in Seoul">
+  <img src="stills/goodbye.jpg" width="31%" alt="A first kiss at sunset after you both say yes">
+  <img src="stills/keepsake.jpg" width="31%" alt="A scrapbook print with both portraits and the title of your duet">
+</p>
+
+Pick an outfit, open **Little things I love** and tell your date what matters to you. Choose a stop along the way and try an activity together. When a message interrupts the evening, you can ask about it or put the phones away. You decide how close to get, when to leave and whether to see each other again. Stay through the goodbye for a glimpse of the evening from the other side.
+
+| Where to go | Pick a date |
+| --- | --- |
+| Seoul | The second firework · Two keys · Table for two |
+| Jeju, Busan and Gangwon-do | The scenic route · Below the tide line · First snow |
+| Bangkok, Chiang Mai and Phuket | A table above the traffic · In your handwriting · Five more minutes of sun |
+
+**Try a musical secret.** Choose **Mali → Five more minutes of sun**. Write a duet and choose **Keep in scrapbook** at the credits. Go out with Mali again, try a different activity and end the evening together. Listen for the first three notes. You can play the original ending, change one note or let Mali finish it.
+
+**In the story**, accept an invitation and choose **Play the full date**. Select **Remember & return** at the credits to keep it in that story. Undo also takes back the saved date. Dates started from the title screen have their own history in your local profile.
+
+Open **Scrapbook** to revisit an outing, hear a melody or download a 1080 × 1350 JPG. Replaying a memory leaves your story alone. Older saves keep their original outcomes. Precise notes, bead patterns and cake designs are saved for new activities in 3.6.
 
 ## Falling for You
 
@@ -79,7 +104,7 @@ Open [Between Takes](https://konlavachmengsuwan.github.io/between-takes-play/) i
 | [iPhone or iPad](https://support.apple.com/guide/iphone/open-as-web-app-iphea86e5236/ios) | In Safari, tap **Share → Add to Home Screen**. Turn on **Open as Web App** if shown, then tap **Add**. |
 | [Android](https://support.google.com/chrome/answer/9658361?co=GENIE.Platform%3DAndroid&hl=en) | In Chrome, tap **⋮ → Install and create shortcut → Install**. Some versions show **Add to Home screen** first. |
 
-**Before going offline**, open the new icon once while connected. Keep the game open until the title screen says **Ready offline**. You can play while the stories, illustrations, voices and music download (about 30 MB). If the download pauses, reconnect and tap the status to retry.
+**Before going offline**, open the new icon once while connected. Keep the game open until the title screen says **Ready offline**. You can play while the stories, illustrations, voices and music download (about 33 MB). If the download pauses, reconnect and tap the status to retry.
 
 **Keep your story.** Progress stays on your device. Some phones keep browser and home-screen saves separate. To move a profile, use **Journal → Saves → Export** in the original game. Open the profile menu on the app’s title screen and choose **Import**. Back up your progress before clearing site data or removing the app.
 
