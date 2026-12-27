@@ -22,6 +22,16 @@ Open the link on a phone or laptop. You can play without signing in or installin
   <strong>Scan to play on your phone</strong>
 </p>
 
+## A surprise for you
+
+Jiho has been practicing a trick. Mira has something tucked between the pages of a book. When you see **A surprise from…**, tap **Open** to see what your date brought you and read the card.
+
+Try **Unspoken Feelings → Mira → Petal by petal → Catch a petal together**. Change the relationship on the date picker to try the same afternoon as friends, with a new spark or in love.
+
+Each of the six characters has three illustrated gifts. In the story, trust, affection and commitment shape what they choose. Friends get their own notes. You can thank them, ask what made them choose it, or politely decline without losing points. You never need to give something first.
+
+Reopen a keepsake under **Journal → Bonds**. If you started a date from the story, choose **Remember & return** to save it. A gift you kept may turn up again on the beach in Busan.
+
 ## Give a gift
 
 Try **Unspoken Feelings → Mira → Petal by petal**. When the first conversation opens, choose **Give a gift**. Look for the little hint above the nine illustrated gifts. Pick one to preview it, then choose a card, write your own note or let the gift speak for itself.

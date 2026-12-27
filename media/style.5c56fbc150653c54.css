@@ -1636,3 +1636,70 @@ dialog.giftPanel{width:min(490px,94vw);max-height:92dvh;background:radial-gradie
  .gfTile .gfArt{width:32%}.giftPanel .modalTop{padding:5px 16px}
  .giftPanel .modalBody{padding:10px 14px 14px}.gfLater{padding:5px 9px;font-size:12px}.gfLater .gfArt{width:34px}
 }
+
+/* A folded card in the scene. The object stays hidden until the player opens it. */
+.srInvite,.srReceipt,.srAlbum button{display:flex;align-items:center;text-align:left;justify-content:flex-start;max-width:100%;margin:12px auto 0;padding:10px 14px;gap:12px;width:min(100%,400px);background:linear-gradient(112deg,#553247fa,#301e3bf5);border:1px solid #ffc89b80;border-radius:17px;color:#ffe7d6;line-height:1.35;box-shadow:0 6px 15px #11092333;pointer-events:auto}
+.srSlot .srInvite{margin-left:0}
+.srInvite:hover,.srReceipt:hover,.srAlbum button:hover{border-color:#ffe0b9;box-shadow:0 4px 21px #fa98772b}
+.srSeal{border-radius:50%;display:grid;place-items:center;flex:none;width:39px;height:39px;color:#592235;background:linear-gradient(145deg,#ffecc6,#faa498);border:2px solid #ffdbb8;box-shadow:inset 0 0 0 1px #b8615b66}
+.srInvite b,.srAlbum b{font-size:14px;display:block}
+.srInvite small,.srAlbum small{display:block;color:#f8ced1;font-size:12px;font-weight:500;line-height:1.4;margin-top:3px}
+.srUnwrap,.srAlbum button>svg,.srReceipt svg{margin-left:auto}
+.srUnwrap{display:flex;align-items:center;gap:2px;font-size:12px;color:#ffddad}
+.srSlot+.gfSlot{margin-top:8px}
+.cinReplies .srInvite{margin:0 auto 10px}
+.usLower:has(.srInvite),.usLower:has(.srReceipt){max-height:53dvh;pointer-events:auto}
+.srReceipt{font-size:13px;width:fit-content;padding:6px 12px 6px 6px;max-width:420px;color:var(--petal)}
+.srArt{display:block;flex:none;width:50px;aspect-ratio:1;border-radius:12px;background-size:303% 303%;background-repeat:no-repeat;box-shadow:inset 0 0 0 1px #fff3e522}
+.srReceipt .srArt{width:34px}
+.srAlbum{margin:20px auto 0}
+.srAlbum button{width:100%;margin-top:8px;background:#ffffff09;box-shadow:none;padding:9px 11px;border-color:#ffc89b52}
+dialog.srPanel{width:min(485px,94vw);max-height:93dvh;background:radial-gradient(ellipse at 86% 0%,#82485660,transparent 58%),linear-gradient(155deg,#382536,#241c34 85%)}
+.srPanel .modalTop{padding:12px 22px;background:#36243a}
+.srPanel .modalTop h2{color:#ffebda;font-size:clamp(29px,6.6vw,35px)}
+.srPanel .modalBody{text-align:center;padding:15px 20px 14px}
+.srPanel h3{margin:14px 0 7px;font:500 clamp(26px,6vw,31px)/1.07 var(--serif);color:#ffe0c4}
+.srScene{isolation:isolate;position:relative;display:flex;align-items:center;justify-content:flex-end;height:clamp(142px,28dvh,256px);overflow:hidden;border-radius:16px;background:#231128}
+.srBackdrop{position:absolute;inset:0;z-index:-1;opacity:.62;filter:blur(4px);width:100%;height:100%}
+.srFace{position:absolute;z-index:-1;top:0;left:-3%;width:67%;height:100%;object-position:50% 20%;-webkit-mask-image:linear-gradient(90deg,black 64%,transparent 99%);mask-image:linear-gradient(90deg,black 64%,transparent 99%)}
+.srScene .srArt{position:relative;margin-right:5%;width:min(42%,22dvh);border:3px solid #ffead0;box-shadow:0 8px 26px #170e28aa;transform:rotate(4deg);border-radius:9px}
+.srPanel .srOffer{font-size:14px;line-height:1.45;color:#f6e2eb;text-wrap:pretty}
+.srNote{position:relative;background:linear-gradient(120deg,#ffecd6,#fff6e8 70%,#ffe4d1);margin:14px auto;padding:13px 15px 8px;box-shadow:0 4px 16px #2c0f2040;color:#5a2639;font:italic 600 clamp(19px,4.6vw,22px)/1.14 var(--serif);border-radius:5px;text-wrap:balance}
+.srNote span{display:block;text-align:right;font:400 27px/1.1 Pinyon,cursive;color:#7a3440;margin-top:3px}
+.srChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.srChoices button{font-size:14px;line-height:1.32;padding:6px 9px;min-height:46px}
+.srDecline{font-size:13px;min-height:42px;padding:0 14px;color:var(--faint);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#ffddd555}
+.srPanel .srReply{font:500 clamp(21px,5vw,25px)/1.22 var(--serif);margin:16px auto;text-wrap:pretty}
+.srPanel .srStatus{font-size:13px;margin:6px auto 14px;color:var(--faint)}
+.srGoodbye{margin:auto;max-height:28dvh;width:100%;border-radius:16px;object-position:50% 15%}
+@media (prefers-reduced-motion:no-preference){
+ body:not(.still) .srInvite .srSeal{animation:srGlint 1.15s ease-in-out 2}
+ body:not(.still) .srReveal .srArt{animation:srUnwrap .6s cubic-bezier(.15,.83,.26,1.08) both}
+ body:not(.still) .srReveal .srNote{animation:rise .37s .22s ease-out both}
+}
+@keyframes srGlint{50%{box-shadow:0 0 18px #ffa98f85;transform:rotate(-9deg)}}
+@keyframes srUnwrap{from{transform:translate(-45%,90%) rotate(-9deg);opacity:.1}}
+@media(max-width:600px){
+ .srPanel .modalTop{padding:9px 14px}
+ .srPanel .modalBody{padding:11px 13px 9px}
+ .srInvite{padding:9px 11px;gap:9px}
+ .srInvite b,.srAlbum b{font-size:13px}
+ .srInvite small{font-size:11.5px}
+ .srReceipt{max-width:100%}
+ .srScene{height:clamp(142px,25dvh,55vw)}
+ .srChoices button{font-size:13px;padding:6px}
+ .srNote{margin:12px auto;padding:11px 12px 6px}
+ .srNote span{font-size:24px}
+}
+@media(max-height:650px){
+ .srPanel .modalTop{padding:6px 15px}
+ .srPanel .modalBody{padding:9px 13px 4px}
+ .srPanel h3{font-size:24px;margin:10px 0 5px}
+ .srPanel .srOffer{font-size:13px}
+ .srNote{font-size:18px;margin:10px auto;padding:8px 12px 5px}
+ .srNote span{font-size:23px}
+ .srScene{height:24dvh}
+ .srChoices button{min-height:43px;font-size:13px}
+ .srInvite{padding:6px 10px;margin-top:7px}
+}
+@media(max-width:360px){.srInvite .srUnwrap{font-size:0}.srInvite .srUnwrap svg{width:17px}}

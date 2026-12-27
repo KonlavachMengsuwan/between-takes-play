@@ -1838,6 +1838,10 @@ function scene(s){
    }
   }
  }
+ if((s.node==='shore'||s.node==='moon')&&typeof surprises!=='undefined'){
+  const kept=surprises.callback(s);
+  if(kept)d.body=kept+'|'+d.body
+ }
  if(s.node==='launch')d.body=d.body.replace('At the launch party,', 'Bee hurries over. “Keep an eye on the back stairs. The press found the roof.”|At the launch party,');
  return d;
 }
@@ -3389,7 +3393,7 @@ const $=q=>document.querySelector(q);
 const root=$('#root'),panel=$('#panel');
 const esc=x=>String(x??'').replace(/[&<>"']/g,v=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[v]);
 const icon=(key,size=21)=>'<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[key]+'</svg>';
-const refs={"alley":"./media/alley.0b7433c777bb0ad8.jpg","beach":"./media/beach.689546dcbc078b9a.jpg","blossom":"./media/blossom.dbb02768eb5f362b.jpg","books":"./media/books.94c09b083ca8bc95.jpg","booth":"./media/booth.96544e0e653332de.jpg","chiangmai":"./media/chiangmai.62cbdf733beba2d7.jpg","cinema":"./media/cinema.07c1f02cd181384f.jpg","cover":"./media/cover.5ffd8e8b90cbc500.jpg","dawn":"./media/dawn.7e5a3c89e4b7ab9c.jpg","doy":"./media/doy.86dbfc58ead11dbb.jpg","doy2":"./media/doy2.685db7f7ef70e011.jpg","doy3":"./media/doy3.7660dce3009c1764.jpg","doy4":"./media/doy4.2b5a653bcf331dfa.jpg","drama":"./media/drama.29ecc0fef62cf16b.mp3","f1a":"./media/f1a.20ecad25f0a6da7c.jpg","f1b":"./media/f1b.81ac8d616f44f57c.jpg","f1c":"./media/f1c.578aa97227cb83c1.jpg","f2a":"./media/f2a.19f03e92fa8eaf39.jpg","f2b":"./media/f2b.edec9b3c19bae6bc.jpg","f2c":"./media/f2c.1b1d420ccd54ac1b.jpg","f3a":"./media/f3a.cd3f2089ca24ad5a.jpg","f3b":"./media/f3b.aa50b5e3fa02af76.jpg","f3c":"./media/f3c.59ce5b6ff7083c11.jpg","flowers":"./media/flowers.a4c71652b49068cf.jpg","fx_buzz":"./media/fx_buzz.fda1f895358fb510.mp3","fx_case":"./media/fx_case.202db321b1a9d168.mp3","fx_chime":"./media/fx_chime.e0de264f176e823a.mp3","fx_chirp":"./media/fx_chirp.6b2bf01dabe251d5.mp3","fx_click":"./media/fx_click.618d36f3ace6d35b.mp3","fx_coat":"./media/fx_coat.3410439761bdf17f.mp3","fx_crowd":"./media/fx_crowd.9db43363d7370f4e.mp3","fx_cup":"./media/fx_cup.f220b51b90cc75e4.mp3","fx_heart":"./media/fx_heart.c891ab23e7ececf6.mp3","fx_hubbub":"./media/fx_hubbub.be80c7f4bab27620.mp3","fx_knock":"./media/fx_knock.e2adda487e765b29.mp3","fx_ping":"./media/fx_ping.2c59926af5e54b07.mp3","fx_projector":"./media/fx_projector.1cc0f95c3a794621.mp3","fx_rain":"./media/fx_rain.3ec5548a39342dee.mp3","fx_ring":"./media/fx_ring.86760c571b10f263.mp3","fx_rustle":"./media/fx_rustle.8d7d065bf9693054.mp3","fx_shutter":"./media/fx_shutter.a90b40de0197050e.mp3","fx_step":"./media/fx_step.33fa10b67586e1a8.mp3","fx_thunder":"./media/fx_thunder.59d5e79c6bae6bee.mp3","fx_waves":"./media/fx_waves.3db37111600a8718.mp3","gifts":"./media/gifts.45114e818986fa20.jpg","haeun":"./media/haeun.161ebe1bd614b910.jpg","haeun2":"./media/haeun2.06a929930c133890.jpg","haeun3":"./media/haeun3.ddb75a0e32c31248.jpg","haeun4":"./media/haeun4.495316f0569a9cc9.jpg","hotel":"./media/hotel.b3a3d67399d4158e.jpg","inkbeach":"./media/inkbeach.65fded7eb426baa1.jpg","inkcups":"./media/inkcups.6428a838220762dc.jpg","inkdoy":"./media/inkdoy.2c15cc57a5cf29b4.jpg","inkhaeun":"./media/inkhaeun.fbc2a29fe8240f90.jpg","inkhand":"./media/inkhand.71d3c6f370ede0f1.jpg","inkhug":"./media/inkhug.1d98f41cb5437bae.jpg","inkjiho":"./media/inkjiho.73347e4926b89630.jpg","inkmali":"./media/inkmali.809da4aea445e032.jpg","inkmira":"./media/inkmira.a9936e7cdc97aa50.jpg","inkniran":"./media/inkniran.5f86d5150e745b11.jpg","inkrain":"./media/inkrain.d2af8206cefd817f.jpg","inkriver":"./media/inkriver.21955c68f10ee347.jpg","inkroof":"./media/inkroof.2150e8e56e460957.jpg","inkshade":"./media/inkshade.b14515d7a5f09b76.jpg","inn":"./media/inn.2e9e4125950a4961.jpg","jeju":"./media/jeju.ba8671d828f09e2f.jpg","jiho":"./media/jiho.f452c40190d47dff.jpg","jiho2":"./media/jiho2.997ba3e9fbe83a81.jpg","jiho3":"./media/jiho3.4477bdf6f67bd841.jpg","jiho4":"./media/jiho4.8d553818672c135d.jpg","karaoke":"./media/karaoke.0dc27f5445324f91.jpg","kitchen":"./media/kitchen.a6f663a91f9d1f4e.jpg","kr_doy_answerDoor":"./media/kr_doy_answerDoor.98f0dcbfed147608.mp3","kr_doy_arrival":"./media/kr_doy_arrival.ff2ecf133bc75ffb.mp3","kr_doy_blackout":"./media/kr_doy_blackout.4b7ff937c8e20458.mp3","kr_doy_boat":"./media/kr_doy_boat.c96fce75fe05bf17.mp3","kr_doy_confide":"./media/kr_doy_confide.3b600667311bb2cf.mp3","kr_doy_date":"./media/kr_doy_date.4fe8d9d448ea16d4.mp3","kr_doy_distance":"./media/kr_doy_distance.5c42c543a76ede7e.mp3","kr_doy_end":"./media/kr_doy_end.f7b87c0fb9dfda14.mp3","kr_doy_fear":"./media/kr_doy_fear.b4753094b6e1ada5.mp3","kr_doy_friend":"./media/kr_doy_friend.86d5d094d11e52d8.mp3","kr_doy_gaze":"./media/kr_doy_gaze.e0852d1089c5086c.mp3","kr_doy_kiss":"./media/kr_doy_kiss.2dbac8d579bfb143.mp3","kr_doy_meet":"./media/kr_doy_meet.bfba607d7846e827.mp3","kr_doy_name":"./media/kr_doy_name.17bf4e485c7c4cb7.mp3","kr_doy_platform":"./media/kr_doy_platform.a34f76a657ec88ab.mp3","kr_doy_romance":"./media/kr_doy_romance.a3d44989670ca445.mp3","kr_doy_space":"./media/kr_doy_space.19c1364526aebfec.mp3","kr_doy_terms":"./media/kr_doy_terms.b693725b728b16f6.mp3","kr_doy_truth":"./media/kr_doy_truth.1724966cabd311c4.mp3","kr_doy_voice":"./media/kr_doy_voice.3ad8f5228f76b7ab.mp3","kr_doy_warm":"./media/kr_doy_warm.06407ac64ca87354.mp3","kr_doy_water":"./media/kr_doy_water.0113a4fb43f1b19f.mp3","kr_haeun_answerDoor":"./media/kr_haeun_answerDoor.ade3fd7ef6134e47.mp3","kr_haeun_arrival":"./media/kr_haeun_arrival.3752cba6e765fbb8.mp3","kr_haeun_blackout":"./media/kr_haeun_blackout.bb8d61452c074bb0.mp3","kr_haeun_boat":"./media/kr_haeun_boat.4ad33a003449aa60.mp3","kr_haeun_confide":"./media/kr_haeun_confide.f18e5c2d87c0bcbd.mp3","kr_haeun_date":"./media/kr_haeun_date.e30ce8ff8eda520b.mp3","kr_haeun_distance":"./media/kr_haeun_distance.0d6d1d222d678657.mp3","kr_haeun_end":"./media/kr_haeun_end.dddace21993ccd20.mp3","kr_haeun_fear":"./media/kr_haeun_fear.c7ae39e5f0bc8350.mp3","kr_haeun_friend":"./media/kr_haeun_friend.22414b6eac55eea8.mp3","kr_haeun_gaze":"./media/kr_haeun_gaze.3155dc4055334811.mp3","kr_haeun_kiss":"./media/kr_haeun_kiss.760b113be8bd34a2.mp3","kr_haeun_knock":"./media/kr_haeun_knock.620f0fee72a30094.mp3","kr_haeun_meet":"./media/kr_haeun_meet.cd3567c78518dc8d.mp3","kr_haeun_name":"./media/kr_haeun_name.80f6e2f4820efa6b.mp3","kr_haeun_platform":"./media/kr_haeun_platform.a4bf770973440801.mp3","kr_haeun_romance":"./media/kr_haeun_romance.161a4033418a29bd.mp3","kr_haeun_space":"./media/kr_haeun_space.1368af5a349374db.mp3","kr_haeun_terms":"./media/kr_haeun_terms.b389b1c25d020d84.mp3","kr_haeun_truth":"./media/kr_haeun_truth.b114a5e38b374a4e.mp3","kr_haeun_voice":"./media/kr_haeun_voice.b200bf18865e092d.mp3","kr_haeun_warm":"./media/kr_haeun_warm.6d287774839f7fee.mp3","kr_haeun_water":"./media/kr_haeun_water.2506a6365af4226b.mp3","kr_jiho_answerDoor":"./media/kr_jiho_answerDoor.ca40df2b4b3b3a2f.mp3","kr_jiho_arrival":"./media/kr_jiho_arrival.69b963d2c60d5dfd.mp3","kr_jiho_blackout":"./media/kr_jiho_blackout.7eab7196dd062538.mp3","kr_jiho_boat":"./media/kr_jiho_boat.2d04bc3af18b81b9.mp3","kr_jiho_confide":"./media/kr_jiho_confide.becc54a2686118e9.mp3","kr_jiho_date":"./media/kr_jiho_date.6ce21009d574f4f0.mp3","kr_jiho_distance":"./media/kr_jiho_distance.8d46f872bf441b3f.mp3","kr_jiho_end":"./media/kr_jiho_end.3af989ad28f3f067.mp3","kr_jiho_fear":"./media/kr_jiho_fear.4c54e4467242d561.mp3","kr_jiho_friend":"./media/kr_jiho_friend.91ee9bd45cb3a8f5.mp3","kr_jiho_gaze":"./media/kr_jiho_gaze.8d1ae7edadfe73df.mp3","kr_jiho_kiss":"./media/kr_jiho_kiss.fece557bee59f1a6.mp3","kr_jiho_knock":"./media/kr_jiho_knock.e6592dc4d071fa1e.mp3","kr_jiho_meet":"./media/kr_jiho_meet.4e4420911df1a1c4.mp3","kr_jiho_name":"./media/kr_jiho_name.3d16c713290c17f7.mp3","kr_jiho_platform":"./media/kr_jiho_platform.bd455aafbd2a544f.mp3","kr_jiho_romance":"./media/kr_jiho_romance.268c77da439f1da2.mp3","kr_jiho_space":"./media/kr_jiho_space.098c29e9ac4840f2.mp3","kr_jiho_terms":"./media/kr_jiho_terms.a05393740d962ad4.mp3","kr_jiho_voice":"./media/kr_jiho_voice.67310f5bad8de319.mp3","kr_jiho_warm":"./media/kr_jiho_warm.aab0e115c1432ffa.mp3","kr_jiho_water":"./media/kr_jiho_water.7e7bb220702d7e5a.mp3","kr_mali_answerDoor":"./media/kr_mali_answerDoor.1f4555d7f0650d58.mp3","kr_mali_arrival":"./media/kr_mali_arrival.fe51698efa43260b.mp3","kr_mali_blackout":"./media/kr_mali_blackout.f8ad0b66e4bc3ae4.mp3","kr_mali_boat":"./media/kr_mali_boat.70b4de6e216e1c8e.mp3","kr_mali_confide":"./media/kr_mali_confide.5a1ae1d6a3f06302.mp3","kr_mali_date":"./media/kr_mali_date.6855905e122dfa56.mp3","kr_mali_distance":"./media/kr_mali_distance.9935fd0d85ede9de.mp3","kr_mali_end":"./media/kr_mali_end.76f3a6c2d263cd8e.mp3","kr_mali_fear":"./media/kr_mali_fear.dbccb8b507fd71aa.mp3","kr_mali_friend":"./media/kr_mali_friend.f3c0283effc13361.mp3","kr_mali_gaze":"./media/kr_mali_gaze.3dfc7c4466dcf026.mp3","kr_mali_kiss":"./media/kr_mali_kiss.ed1d42f776b5aa09.mp3","kr_mali_knock":"./media/kr_mali_knock.65c0da95283c4bbf.mp3","kr_mali_meet":"./media/kr_mali_meet.9f495ac1d8b5ffb8.mp3","kr_mali_name":"./media/kr_mali_name.8ae7ff81015e4305.mp3","kr_mali_platform":"./media/kr_mali_platform.1f75a1411ecdc4c8.mp3","kr_mali_romance":"./media/kr_mali_romance.ea2595aa8b1496d5.mp3","kr_mali_space":"./media/kr_mali_space.d7e28c702f7a7439.mp3","kr_mali_terms":"./media/kr_mali_terms.c8bb2ebe26fc6cd6.mp3","kr_mali_truth":"./media/kr_mali_truth.29e4874f34fb926f.mp3","kr_mali_voice":"./media/kr_mali_voice.fa86bc1bca45dad9.mp3","kr_mali_warm":"./media/kr_mali_warm.8f0a96f04e9e94b2.mp3","kr_mali_water":"./media/kr_mali_water.805f833ef70a4aae.mp3","kr_mira_answerDoor":"./media/kr_mira_answerDoor.0e45e50565697603.mp3","kr_mira_arrival":"./media/kr_mira_arrival.681640af57f2d7ec.mp3","kr_mira_blackout":"./media/kr_mira_blackout.3831e95ddfeaf608.mp3","kr_mira_boat":"./media/kr_mira_boat.61c91cec7065715b.mp3","kr_mira_confide":"./media/kr_mira_confide.f115c4b7dafacd57.mp3","kr_mira_date":"./media/kr_mira_date.dad12c54547416ab.mp3","kr_mira_distance":"./media/kr_mira_distance.113e004d8a9dc8fa.mp3","kr_mira_end":"./media/kr_mira_end.e4ef57a50b7cd62b.mp3","kr_mira_fear":"./media/kr_mira_fear.f224bcdfa30ee7b0.mp3","kr_mira_friend":"./media/kr_mira_friend.9ed579c56fb41f7f.mp3","kr_mira_gaze":"./media/kr_mira_gaze.da6cc1904a53fe69.mp3","kr_mira_kiss":"./media/kr_mira_kiss.6a1f839284c8a1d4.mp3","kr_mira_knock":"./media/kr_mira_knock.9dd5b7aa7d28663d.mp3","kr_mira_meet":"./media/kr_mira_meet.18ace83403bb2678.mp3","kr_mira_name":"./media/kr_mira_name.e86efcf073a8cb55.mp3","kr_mira_platform":"./media/kr_mira_platform.ebf54a49fd091182.mp3","kr_mira_romance":"./media/kr_mira_romance.0eb04319c0b09206.mp3","kr_mira_space":"./media/kr_mira_space.fdf5cd66cf882e96.mp3","kr_mira_terms":"./media/kr_mira_terms.9b3d024ddc50db96.mp3","kr_mira_voice":"./media/kr_mira_voice.441aaac8ca195279.mp3","kr_mira_warm":"./media/kr_mira_warm.c654afd113209379.mp3","kr_mira_water":"./media/kr_mira_water.cb258bd46f2c9174.mp3","kr_niran_answerDoor":"./media/kr_niran_answerDoor.fff96e37d6e73bc0.mp3","kr_niran_arrival":"./media/kr_niran_arrival.26b1bd2308433ecb.mp3","kr_niran_blackout":"./media/kr_niran_blackout.e849399cb5cc9578.mp3","kr_niran_boat":"./media/kr_niran_boat.6dfbf4613e0d8cb8.mp3","kr_niran_confide":"./media/kr_niran_confide.7492f0a1235b67d5.mp3","kr_niran_date":"./media/kr_niran_date.038dee292a0581dd.mp3","kr_niran_distance":"./media/kr_niran_distance.b68764673666403e.mp3","kr_niran_end":"./media/kr_niran_end.0427a742af8a0cd2.mp3","kr_niran_fear":"./media/kr_niran_fear.668bb5ca856ce0da.mp3","kr_niran_friend":"./media/kr_niran_friend.de67b1b5d4101658.mp3","kr_niran_gaze":"./media/kr_niran_gaze.a9bcd42bc774da54.mp3","kr_niran_kiss":"./media/kr_niran_kiss.77d6abffd61d14f8.mp3","kr_niran_meet":"./media/kr_niran_meet.530863b885d433e5.mp3","kr_niran_name":"./media/kr_niran_name.3c6b165ad87e85f9.mp3","kr_niran_platform":"./media/kr_niran_platform.4ada598acde646ee.mp3","kr_niran_romance":"./media/kr_niran_romance.2594bd165b2730c9.mp3","kr_niran_space":"./media/kr_niran_space.fc95f390b592fe62.mp3","kr_niran_terms":"./media/kr_niran_terms.98159e185cb74a45.mp3","kr_niran_truth":"./media/kr_niran_truth.ced99d932daff7b7.mp3","kr_niran_voice":"./media/kr_niran_voice.0e2293595047f7ca.mp3","kr_niran_warm":"./media/kr_niran_warm.227054c48b444a86.mp3","kr_niran_water":"./media/kr_niran_water.ba000ae501e7a687.mp3","m1a":"./media/m1a.367abb025c72cdd6.jpg","m1b":"./media/m1b.8fae52daf75e6daf.jpg","m1c":"./media/m1c.00e4aca0a5926766.jpg","m2a":"./media/m2a.a9071c27229ba8cf.jpg","m2b":"./media/m2b.161d68acf656a9d0.jpg","m2c":"./media/m2c.808ca2a0070bb9be.jpg","m3a":"./media/m3a.860cc66099d218b5.jpg","m3b":"./media/m3b.8ff573156e2a5887.jpg","m3c":"./media/m3c.9c581fa42147bbd6.jpg","mali":"./media/mali.f6327157869685a8.jpg","mali2":"./media/mali2.669edce8159555a8.jpg","mali3":"./media/mali3.811b59070c07a892.jpg","mali4":"./media/mali4.9b97f3c9dc4da02c.jpg","market":"./media/market.2b6351e7cfea533e.jpg","mira":"./media/mira.abef2aa342dc899e.jpg","mira2":"./media/mira2.db32524a0f8df1e5.jpg","mira3":"./media/mira3.0959476f574ef6db.jpg","mira4":"./media/mira4.b399625c8f58fcbd.jpg","niran":"./media/niran.b668366820066e79.jpg","niran2":"./media/niran2.5ec5f128d4ce953d.jpg","niran3":"./media/niran3.c0bbf27f26a195ba.jpg","niran4":"./media/niran4.a0c0443d33ada226.jpg","norebang":"./media/norebang.b17b9a89dd0ecc54.jpg","pier":"./media/pier.487f2261ee4a2d31.jpg","portraits":"./media/portraits.39ccb570717dff0f.jpg","ramen":"./media/ramen.6be476c2bc375cc1.jpg","river":"./media/river.d10c3203e70b15bb.jpg","romance":"./media/romance.49a85cb97a6203a2.mp3","roof":"./media/roof.a5dfa593d1be1722.jpg","skybar":"./media/skybar.e88c0b0980d51d1e.jpg","studio":"./media/studio.74024ac8d436b4ee.jpg","theme":"./media/theme.c193a05335ed4c4b.mp3","theme_doy":"./media/theme_doy.24ecb81bfa8f9715.mp3","theme_haeun":"./media/theme_haeun.0981f49a3806059a.mp3","theme_jiho":"./media/theme_jiho.9d4beeb24f840435.mp3","theme_mali":"./media/theme_mali.380a99bd6db30c58.mp3","theme_mira":"./media/theme_mira.939e2bd3490de33a.mp3","theme_niran":"./media/theme_niran.7d50e924f7ae7f90.mp3","tower":"./media/tower.867e39db4175bbad.jpg","tracks":"./media/tracks.0e200607e9460b85.jpg","v_bee_arrive":"./media/v_bee_arrive.2521c89d3d5d85a9.mp3","v_bee_boarding":"./media/v_bee_boarding.7065378616113045.mp3","v_bee_call":"./media/v_bee_call.00273c0a0130bf27.mp3","v_bee_intro":"./media/v_bee_intro.2d8314a6d47ba902.mp3","v_bee_knell":"./media/v_bee_knell.0a9b99acaaef73b6.mp3","v_bee_office_ask2":"./media/v_bee_office_ask2.d00b775b274c3dea.mp3","v_bee_office_mail":"./media/v_bee_office_mail.d5b99ff45dcf8b30.mp3","v_bee_office_other":"./media/v_bee_office_other.be14db6238060cd0.mp3","v_bee_office_quiet":"./media/v_bee_office_quiet.18cca7fc48e98540.mp3","v_bee_office_record":"./media/v_bee_office_record.784f5a937c3a182d.mp3","v_bee_reel":"./media/v_bee_reel.3b12403478f24bce.mp3","v_doy_answerDoor":"./media/v_doy_answerDoor.6cb7886794fda365.mp3","v_doy_distance":"./media/v_doy_distance.f803bc93ce79be34.mp3","v_doy_end":"./media/v_doy_end.3b251d7273d60320.mp3","v_doy_knock":"./media/v_doy_knock.4fbf8101e3a95297.mp3","v_doy_last_mail":"./media/v_doy_last_mail.455afce974e18548.mp3","v_doy_last_stay":"./media/v_doy_last_stay.2df5bc9f4dc1961e.mp3","v_doy_last_wind":"./media/v_doy_last_wind.274d63fba8796492.mp3","v_doy_market_bee":"./media/v_doy_market_bee.f44c56fd8ad7d41e.mp3","v_doy_market_later":"./media/v_doy_market_later.e561288a118c97cb.mp3","v_doy_market_mail":"./media/v_doy_market_mail.ec7003ebe613d5af.mp3","v_doy_platform":"./media/v_doy_platform.13c404ce8ce4c521.mp3","v_doy_promise_ask":"./media/v_doy_promise_ask.45473069ba73e5e5.mp3","v_doy_promise_ask2":"./media/v_doy_promise_ask2.a0363a4b3fa7352c.mp3","v_doy_promise_check":"./media/v_doy_promise_check.f2d3038a3ed40a56.mp3","v_doy_promise_desk":"./media/v_doy_promise_desk.289f1dcc6ae2a90a.mp3","v_doy_promise_mail":"./media/v_doy_promise_mail.0f37c533044f8168.mp3","v_doy_promise_other":"./media/v_doy_promise_other.7a74fcfeb66f992c.mp3","v_doy_promise_tea":"./media/v_doy_promise_tea.d60e826c0dd45144.mp3","v_doy_romance":"./media/v_doy_romance.1a8ca916e5875632.mp3","v_doy_terms":"./media/v_doy_terms.b0dca0ae1d3bad93.mp3","v_doy_truth":"./media/v_doy_truth.d01aa8272cb3cf70.mp3","v_haeun_blackout":"./media/v_haeun_blackout.e3f3fcd026441ac3.mp3","v_haeun_boat":"./media/v_haeun_boat.fd836af17f0378ab.mp3","v_haeun_distance":"./media/v_haeun_distance.aabec09a142db950.mp3","v_haeun_end":"./media/v_haeun_end.6fdd57828a03a462.mp3","v_haeun_fear":"./media/v_haeun_fear.47e7f6a2325437a9.mp3","v_haeun_friend":"./media/v_haeun_friend.d889861c3265984f.mp3","v_haeun_knock":"./media/v_haeun_knock.23940776c2c35d20.mp3","v_haeun_meet":"./media/v_haeun_meet.1164c16c148e9bae.mp3","v_haeun_name":"./media/v_haeun_name.11e1d5a2be9e52bb.mp3","v_haeun_romance":"./media/v_haeun_romance.b4b9dbd81ab9d96d.mp3","v_haeun_voice":"./media/v_haeun_voice.b6a27cbbd1867093.mp3","v_haeun_water":"./media/v_haeun_water.8f2f8140adb542a5.mp3","v_jiho_answerDoor":"./media/v_jiho_answerDoor.5a8e36cd84ad94d0.mp3","v_jiho_confide":"./media/v_jiho_confide.39528a6f54437170.mp3","v_jiho_last_ask2":"./media/v_jiho_last_ask2.917a046fbecbda8c.mp3","v_jiho_last_mail":"./media/v_jiho_last_mail.87ba544c360df8a5.mp3","v_jiho_last_wind":"./media/v_jiho_last_wind.54da420b08c3e00d.mp3","v_jiho_market_ask2":"./media/v_jiho_market_ask2.8dea00cb9a51293b.mp3","v_jiho_market_bee":"./media/v_jiho_market_bee.eb91d343e26dd714.mp3","v_jiho_market_cook":"./media/v_jiho_market_cook.6394a6877574d4fc.mp3","v_jiho_market_later":"./media/v_jiho_market_later.f397398cb5975d42.mp3","v_jiho_market_mail":"./media/v_jiho_market_mail.63fccfd3c8f6077a.mp3","v_jiho_market_other":"./media/v_jiho_market_other.52cf5ffd718bcba1.mp3","v_jiho_platform":"./media/v_jiho_platform.34d0d48959529721.mp3","v_jiho_promise_ask":"./media/v_jiho_promise_ask.e10407503e6c7460.mp3","v_jiho_promise_ask2":"./media/v_jiho_promise_ask2.ffae7763d1e45717.mp3","v_jiho_promise_check":"./media/v_jiho_promise_check.dc50d8c61759ce79.mp3","v_jiho_promise_desk":"./media/v_jiho_promise_desk.0163fe7cbc491832.mp3","v_jiho_promise_mail":"./media/v_jiho_promise_mail.a205caef5d0b7f70.mp3","v_jiho_promise_other":"./media/v_jiho_promise_other.89d2a97ce68ac3c3.mp3","v_jiho_promise_tea":"./media/v_jiho_promise_tea.09d2392e57850a1f.mp3","v_jiho_terms":"./media/v_jiho_terms.ef998a4d2f2f6887.mp3","v_jiho_truth":"./media/v_jiho_truth.7305c41f1994150e.mp3","v_jiho_water":"./media/v_jiho_water.287553f3d22b05a2.mp3","v_mali_last_all":"./media/v_mali_last_all.ea02a7e8158bd89e.mp3","v_mali_last_ask2":"./media/v_mali_last_ask2.36acc5b5aff46a61.mp3","v_mali_last_mail":"./media/v_mali_last_mail.9a29a4446905625a.mp3","v_mali_last_other":"./media/v_mali_last_other.ec5fb7b1f7388ecf.mp3","v_mali_last_space":"./media/v_mali_last_space.a4288e475983a0fe.mp3","v_mali_last_stay":"./media/v_mali_last_stay.e0fef09f1500eb3c.mp3","v_mali_last_talk":"./media/v_mali_last_talk.2fac31dc3ee05e15.mp3","v_mali_last_wind":"./media/v_mali_last_wind.15b72b4346441902.mp3","v_mali_market_ask2":"./media/v_mali_market_ask2.f949719dcbfd49fa.mp3","v_mali_market_bee":"./media/v_mali_market_bee.118e00d9e23f5835.mp3","v_mali_market_cook":"./media/v_mali_market_cook.545b9baa64f4b232.mp3","v_mali_market_later":"./media/v_mali_market_later.65bf046aa9bdf8b0.mp3","v_mali_market_mail":"./media/v_mali_market_mail.7c9cc97146c5afbf.mp3","v_mali_market_other":"./media/v_mali_market_other.0b9af25ab863c67e.mp3","v_niran_answerDoor":"./media/v_niran_answerDoor.219b9551bfa789db.mp3","v_niran_blackout":"./media/v_niran_blackout.206a5ef809879355.mp3","v_niran_boat":"./media/v_niran_boat.d5aec68438a3f081.mp3","v_niran_confide":"./media/v_niran_confide.f2984f3e8bbc9261.mp3","v_niran_distance":"./media/v_niran_distance.0e3f13585892a7be.mp3","v_niran_end":"./media/v_niran_end.9b9958b323fdf6ae.mp3","v_niran_fear":"./media/v_niran_fear.e50e02fe36a98fac.mp3","v_niran_friend":"./media/v_niran_friend.fdf537754e50a289.mp3","v_niran_knock":"./media/v_niran_knock.ef7b25f4058ad20b.mp3","v_niran_last_all":"./media/v_niran_last_all.87be625ac8fee2c6.mp3","v_niran_last_ask2":"./media/v_niran_last_ask2.d6e74a4fee8d3b7c.mp3","v_niran_last_mail":"./media/v_niran_last_mail.a8a69fe097db4a5c.mp3","v_niran_last_other":"./media/v_niran_last_other.5329ed3fd4221d15.mp3","v_niran_last_space":"./media/v_niran_last_space.1bdd259aaac43b19.mp3","v_niran_last_stay":"./media/v_niran_last_stay.2da5fe1e8c5d8df4.mp3","v_niran_last_talk":"./media/v_niran_last_talk.1c5fa67506835c60.mp3","v_niran_last_wind":"./media/v_niran_last_wind.57c7f217a0f306a3.mp3","v_niran_market_ask2":"./media/v_niran_market_ask2.d871d7695be8fdbb.mp3","v_niran_market_bee":"./media/v_niran_market_bee.4d550ebbcccbddc3.mp3","v_niran_market_cook":"./media/v_niran_market_cook.b550f6479da71aa0.mp3","v_niran_market_later":"./media/v_niran_market_later.081f501f7524c5d3.mp3","v_niran_market_mail":"./media/v_niran_market_mail.433449886c714d35.mp3","v_niran_market_other":"./media/v_niran_market_other.f8e3a4e3be5d41c2.mp3","v_niran_meet":"./media/v_niran_meet.cb391391949c6499.mp3","v_niran_name":"./media/v_niran_name.b6a45e460ce47d29.mp3","v_niran_platform":"./media/v_niran_platform.c05eb90245bd717f.mp3","v_niran_promise_ask":"./media/v_niran_promise_ask.b5b032f5e177e062.mp3","v_niran_promise_ask2":"./media/v_niran_promise_ask2.827df3357fcb89df.mp3","v_niran_promise_check":"./media/v_niran_promise_check.ebfe1a1c94427cdf.mp3","v_niran_promise_desk":"./media/v_niran_promise_desk.b109a0099bfcf7a0.mp3","v_niran_promise_mail":"./media/v_niran_promise_mail.591f6fbde8d2e7f4.mp3","v_niran_promise_other":"./media/v_niran_promise_other.bde58f7edf4f473d.mp3","v_niran_promise_tea":"./media/v_niran_promise_tea.1a8f56dc40a55277.mp3","v_niran_romance":"./media/v_niran_romance.147000ad69dea9e3.mp3","v_niran_terms":"./media/v_niran_terms.4a7ca2e99be12e52.mp3","v_niran_truth":"./media/v_niran_truth.77f2f4c90e961d9b.mp3","v_niran_voice":"./media/v_niran_voice.51d98e52ab7ceda7.mp3","v_niran_water":"./media/v_niran_water.a2469ba65b439f86.mp3"};
+const refs={"alley":"./media/alley.0b7433c777bb0ad8.jpg","beach":"./media/beach.689546dcbc078b9a.jpg","blossom":"./media/blossom.dbb02768eb5f362b.jpg","books":"./media/books.94c09b083ca8bc95.jpg","booth":"./media/booth.96544e0e653332de.jpg","chiangmai":"./media/chiangmai.62cbdf733beba2d7.jpg","cinema":"./media/cinema.07c1f02cd181384f.jpg","cover":"./media/cover.5ffd8e8b90cbc500.jpg","dawn":"./media/dawn.7e5a3c89e4b7ab9c.jpg","doy":"./media/doy.86dbfc58ead11dbb.jpg","doy2":"./media/doy2.685db7f7ef70e011.jpg","doy3":"./media/doy3.7660dce3009c1764.jpg","doy4":"./media/doy4.2b5a653bcf331dfa.jpg","drama":"./media/drama.29ecc0fef62cf16b.mp3","f1a":"./media/f1a.20ecad25f0a6da7c.jpg","f1b":"./media/f1b.81ac8d616f44f57c.jpg","f1c":"./media/f1c.578aa97227cb83c1.jpg","f2a":"./media/f2a.19f03e92fa8eaf39.jpg","f2b":"./media/f2b.edec9b3c19bae6bc.jpg","f2c":"./media/f2c.1b1d420ccd54ac1b.jpg","f3a":"./media/f3a.cd3f2089ca24ad5a.jpg","f3b":"./media/f3b.aa50b5e3fa02af76.jpg","f3c":"./media/f3c.59ce5b6ff7083c11.jpg","flowers":"./media/flowers.a4c71652b49068cf.jpg","fx_buzz":"./media/fx_buzz.fda1f895358fb510.mp3","fx_case":"./media/fx_case.202db321b1a9d168.mp3","fx_chime":"./media/fx_chime.e0de264f176e823a.mp3","fx_chirp":"./media/fx_chirp.6b2bf01dabe251d5.mp3","fx_click":"./media/fx_click.618d36f3ace6d35b.mp3","fx_coat":"./media/fx_coat.3410439761bdf17f.mp3","fx_crowd":"./media/fx_crowd.9db43363d7370f4e.mp3","fx_cup":"./media/fx_cup.f220b51b90cc75e4.mp3","fx_heart":"./media/fx_heart.c891ab23e7ececf6.mp3","fx_hubbub":"./media/fx_hubbub.be80c7f4bab27620.mp3","fx_knock":"./media/fx_knock.e2adda487e765b29.mp3","fx_ping":"./media/fx_ping.2c59926af5e54b07.mp3","fx_projector":"./media/fx_projector.1cc0f95c3a794621.mp3","fx_rain":"./media/fx_rain.3ec5548a39342dee.mp3","fx_ring":"./media/fx_ring.86760c571b10f263.mp3","fx_rustle":"./media/fx_rustle.8d7d065bf9693054.mp3","fx_shutter":"./media/fx_shutter.a90b40de0197050e.mp3","fx_step":"./media/fx_step.33fa10b67586e1a8.mp3","fx_thunder":"./media/fx_thunder.59d5e79c6bae6bee.mp3","fx_waves":"./media/fx_waves.3db37111600a8718.mp3","gifts":"./media/gifts.45114e818986fa20.jpg","haeun":"./media/haeun.161ebe1bd614b910.jpg","haeun2":"./media/haeun2.06a929930c133890.jpg","haeun3":"./media/haeun3.ddb75a0e32c31248.jpg","haeun4":"./media/haeun4.495316f0569a9cc9.jpg","hotel":"./media/hotel.b3a3d67399d4158e.jpg","inkbeach":"./media/inkbeach.65fded7eb426baa1.jpg","inkcups":"./media/inkcups.6428a838220762dc.jpg","inkdoy":"./media/inkdoy.2c15cc57a5cf29b4.jpg","inkhaeun":"./media/inkhaeun.fbc2a29fe8240f90.jpg","inkhand":"./media/inkhand.71d3c6f370ede0f1.jpg","inkhug":"./media/inkhug.1d98f41cb5437bae.jpg","inkjiho":"./media/inkjiho.73347e4926b89630.jpg","inkmali":"./media/inkmali.809da4aea445e032.jpg","inkmira":"./media/inkmira.a9936e7cdc97aa50.jpg","inkniran":"./media/inkniran.5f86d5150e745b11.jpg","inkrain":"./media/inkrain.d2af8206cefd817f.jpg","inkriver":"./media/inkriver.21955c68f10ee347.jpg","inkroof":"./media/inkroof.2150e8e56e460957.jpg","inkshade":"./media/inkshade.b14515d7a5f09b76.jpg","inn":"./media/inn.2e9e4125950a4961.jpg","jeju":"./media/jeju.ba8671d828f09e2f.jpg","jiho":"./media/jiho.f452c40190d47dff.jpg","jiho2":"./media/jiho2.997ba3e9fbe83a81.jpg","jiho3":"./media/jiho3.4477bdf6f67bd841.jpg","jiho4":"./media/jiho4.8d553818672c135d.jpg","karaoke":"./media/karaoke.0dc27f5445324f91.jpg","kitchen":"./media/kitchen.a6f663a91f9d1f4e.jpg","kr_doy_answerDoor":"./media/kr_doy_answerDoor.98f0dcbfed147608.mp3","kr_doy_arrival":"./media/kr_doy_arrival.ff2ecf133bc75ffb.mp3","kr_doy_blackout":"./media/kr_doy_blackout.4b7ff937c8e20458.mp3","kr_doy_boat":"./media/kr_doy_boat.c96fce75fe05bf17.mp3","kr_doy_confide":"./media/kr_doy_confide.3b600667311bb2cf.mp3","kr_doy_date":"./media/kr_doy_date.4fe8d9d448ea16d4.mp3","kr_doy_distance":"./media/kr_doy_distance.5c42c543a76ede7e.mp3","kr_doy_end":"./media/kr_doy_end.f7b87c0fb9dfda14.mp3","kr_doy_fear":"./media/kr_doy_fear.b4753094b6e1ada5.mp3","kr_doy_friend":"./media/kr_doy_friend.86d5d094d11e52d8.mp3","kr_doy_gaze":"./media/kr_doy_gaze.e0852d1089c5086c.mp3","kr_doy_kiss":"./media/kr_doy_kiss.2dbac8d579bfb143.mp3","kr_doy_meet":"./media/kr_doy_meet.bfba607d7846e827.mp3","kr_doy_name":"./media/kr_doy_name.17bf4e485c7c4cb7.mp3","kr_doy_platform":"./media/kr_doy_platform.a34f76a657ec88ab.mp3","kr_doy_romance":"./media/kr_doy_romance.a3d44989670ca445.mp3","kr_doy_space":"./media/kr_doy_space.19c1364526aebfec.mp3","kr_doy_terms":"./media/kr_doy_terms.b693725b728b16f6.mp3","kr_doy_truth":"./media/kr_doy_truth.1724966cabd311c4.mp3","kr_doy_voice":"./media/kr_doy_voice.3ad8f5228f76b7ab.mp3","kr_doy_warm":"./media/kr_doy_warm.06407ac64ca87354.mp3","kr_doy_water":"./media/kr_doy_water.0113a4fb43f1b19f.mp3","kr_haeun_answerDoor":"./media/kr_haeun_answerDoor.ade3fd7ef6134e47.mp3","kr_haeun_arrival":"./media/kr_haeun_arrival.3752cba6e765fbb8.mp3","kr_haeun_blackout":"./media/kr_haeun_blackout.bb8d61452c074bb0.mp3","kr_haeun_boat":"./media/kr_haeun_boat.4ad33a003449aa60.mp3","kr_haeun_confide":"./media/kr_haeun_confide.f18e5c2d87c0bcbd.mp3","kr_haeun_date":"./media/kr_haeun_date.e30ce8ff8eda520b.mp3","kr_haeun_distance":"./media/kr_haeun_distance.0d6d1d222d678657.mp3","kr_haeun_end":"./media/kr_haeun_end.dddace21993ccd20.mp3","kr_haeun_fear":"./media/kr_haeun_fear.c7ae39e5f0bc8350.mp3","kr_haeun_friend":"./media/kr_haeun_friend.22414b6eac55eea8.mp3","kr_haeun_gaze":"./media/kr_haeun_gaze.3155dc4055334811.mp3","kr_haeun_kiss":"./media/kr_haeun_kiss.760b113be8bd34a2.mp3","kr_haeun_knock":"./media/kr_haeun_knock.620f0fee72a30094.mp3","kr_haeun_meet":"./media/kr_haeun_meet.cd3567c78518dc8d.mp3","kr_haeun_name":"./media/kr_haeun_name.80f6e2f4820efa6b.mp3","kr_haeun_platform":"./media/kr_haeun_platform.a4bf770973440801.mp3","kr_haeun_romance":"./media/kr_haeun_romance.161a4033418a29bd.mp3","kr_haeun_space":"./media/kr_haeun_space.1368af5a349374db.mp3","kr_haeun_terms":"./media/kr_haeun_terms.b389b1c25d020d84.mp3","kr_haeun_truth":"./media/kr_haeun_truth.b114a5e38b374a4e.mp3","kr_haeun_voice":"./media/kr_haeun_voice.b200bf18865e092d.mp3","kr_haeun_warm":"./media/kr_haeun_warm.6d287774839f7fee.mp3","kr_haeun_water":"./media/kr_haeun_water.2506a6365af4226b.mp3","kr_jiho_answerDoor":"./media/kr_jiho_answerDoor.ca40df2b4b3b3a2f.mp3","kr_jiho_arrival":"./media/kr_jiho_arrival.69b963d2c60d5dfd.mp3","kr_jiho_blackout":"./media/kr_jiho_blackout.7eab7196dd062538.mp3","kr_jiho_boat":"./media/kr_jiho_boat.2d04bc3af18b81b9.mp3","kr_jiho_confide":"./media/kr_jiho_confide.becc54a2686118e9.mp3","kr_jiho_date":"./media/kr_jiho_date.6ce21009d574f4f0.mp3","kr_jiho_distance":"./media/kr_jiho_distance.8d46f872bf441b3f.mp3","kr_jiho_end":"./media/kr_jiho_end.3af989ad28f3f067.mp3","kr_jiho_fear":"./media/kr_jiho_fear.4c54e4467242d561.mp3","kr_jiho_friend":"./media/kr_jiho_friend.91ee9bd45cb3a8f5.mp3","kr_jiho_gaze":"./media/kr_jiho_gaze.8d1ae7edadfe73df.mp3","kr_jiho_kiss":"./media/kr_jiho_kiss.fece557bee59f1a6.mp3","kr_jiho_knock":"./media/kr_jiho_knock.e6592dc4d071fa1e.mp3","kr_jiho_meet":"./media/kr_jiho_meet.4e4420911df1a1c4.mp3","kr_jiho_name":"./media/kr_jiho_name.3d16c713290c17f7.mp3","kr_jiho_platform":"./media/kr_jiho_platform.bd455aafbd2a544f.mp3","kr_jiho_romance":"./media/kr_jiho_romance.268c77da439f1da2.mp3","kr_jiho_space":"./media/kr_jiho_space.098c29e9ac4840f2.mp3","kr_jiho_terms":"./media/kr_jiho_terms.a05393740d962ad4.mp3","kr_jiho_voice":"./media/kr_jiho_voice.67310f5bad8de319.mp3","kr_jiho_warm":"./media/kr_jiho_warm.aab0e115c1432ffa.mp3","kr_jiho_water":"./media/kr_jiho_water.7e7bb220702d7e5a.mp3","kr_mali_answerDoor":"./media/kr_mali_answerDoor.1f4555d7f0650d58.mp3","kr_mali_arrival":"./media/kr_mali_arrival.fe51698efa43260b.mp3","kr_mali_blackout":"./media/kr_mali_blackout.f8ad0b66e4bc3ae4.mp3","kr_mali_boat":"./media/kr_mali_boat.70b4de6e216e1c8e.mp3","kr_mali_confide":"./media/kr_mali_confide.5a1ae1d6a3f06302.mp3","kr_mali_date":"./media/kr_mali_date.6855905e122dfa56.mp3","kr_mali_distance":"./media/kr_mali_distance.9935fd0d85ede9de.mp3","kr_mali_end":"./media/kr_mali_end.76f3a6c2d263cd8e.mp3","kr_mali_fear":"./media/kr_mali_fear.dbccb8b507fd71aa.mp3","kr_mali_friend":"./media/kr_mali_friend.f3c0283effc13361.mp3","kr_mali_gaze":"./media/kr_mali_gaze.3dfc7c4466dcf026.mp3","kr_mali_kiss":"./media/kr_mali_kiss.ed1d42f776b5aa09.mp3","kr_mali_knock":"./media/kr_mali_knock.65c0da95283c4bbf.mp3","kr_mali_meet":"./media/kr_mali_meet.9f495ac1d8b5ffb8.mp3","kr_mali_name":"./media/kr_mali_name.8ae7ff81015e4305.mp3","kr_mali_platform":"./media/kr_mali_platform.1f75a1411ecdc4c8.mp3","kr_mali_romance":"./media/kr_mali_romance.ea2595aa8b1496d5.mp3","kr_mali_space":"./media/kr_mali_space.d7e28c702f7a7439.mp3","kr_mali_terms":"./media/kr_mali_terms.c8bb2ebe26fc6cd6.mp3","kr_mali_truth":"./media/kr_mali_truth.29e4874f34fb926f.mp3","kr_mali_voice":"./media/kr_mali_voice.fa86bc1bca45dad9.mp3","kr_mali_warm":"./media/kr_mali_warm.8f0a96f04e9e94b2.mp3","kr_mali_water":"./media/kr_mali_water.805f833ef70a4aae.mp3","kr_mira_answerDoor":"./media/kr_mira_answerDoor.0e45e50565697603.mp3","kr_mira_arrival":"./media/kr_mira_arrival.681640af57f2d7ec.mp3","kr_mira_blackout":"./media/kr_mira_blackout.3831e95ddfeaf608.mp3","kr_mira_boat":"./media/kr_mira_boat.61c91cec7065715b.mp3","kr_mira_confide":"./media/kr_mira_confide.f115c4b7dafacd57.mp3","kr_mira_date":"./media/kr_mira_date.dad12c54547416ab.mp3","kr_mira_distance":"./media/kr_mira_distance.113e004d8a9dc8fa.mp3","kr_mira_end":"./media/kr_mira_end.e4ef57a50b7cd62b.mp3","kr_mira_fear":"./media/kr_mira_fear.f224bcdfa30ee7b0.mp3","kr_mira_friend":"./media/kr_mira_friend.9ed579c56fb41f7f.mp3","kr_mira_gaze":"./media/kr_mira_gaze.da6cc1904a53fe69.mp3","kr_mira_kiss":"./media/kr_mira_kiss.6a1f839284c8a1d4.mp3","kr_mira_knock":"./media/kr_mira_knock.9dd5b7aa7d28663d.mp3","kr_mira_meet":"./media/kr_mira_meet.18ace83403bb2678.mp3","kr_mira_name":"./media/kr_mira_name.e86efcf073a8cb55.mp3","kr_mira_platform":"./media/kr_mira_platform.ebf54a49fd091182.mp3","kr_mira_romance":"./media/kr_mira_romance.0eb04319c0b09206.mp3","kr_mira_space":"./media/kr_mira_space.fdf5cd66cf882e96.mp3","kr_mira_terms":"./media/kr_mira_terms.9b3d024ddc50db96.mp3","kr_mira_voice":"./media/kr_mira_voice.441aaac8ca195279.mp3","kr_mira_warm":"./media/kr_mira_warm.c654afd113209379.mp3","kr_mira_water":"./media/kr_mira_water.cb258bd46f2c9174.mp3","kr_niran_answerDoor":"./media/kr_niran_answerDoor.fff96e37d6e73bc0.mp3","kr_niran_arrival":"./media/kr_niran_arrival.26b1bd2308433ecb.mp3","kr_niran_blackout":"./media/kr_niran_blackout.e849399cb5cc9578.mp3","kr_niran_boat":"./media/kr_niran_boat.6dfbf4613e0d8cb8.mp3","kr_niran_confide":"./media/kr_niran_confide.7492f0a1235b67d5.mp3","kr_niran_date":"./media/kr_niran_date.038dee292a0581dd.mp3","kr_niran_distance":"./media/kr_niran_distance.b68764673666403e.mp3","kr_niran_end":"./media/kr_niran_end.0427a742af8a0cd2.mp3","kr_niran_fear":"./media/kr_niran_fear.668bb5ca856ce0da.mp3","kr_niran_friend":"./media/kr_niran_friend.de67b1b5d4101658.mp3","kr_niran_gaze":"./media/kr_niran_gaze.a9bcd42bc774da54.mp3","kr_niran_kiss":"./media/kr_niran_kiss.77d6abffd61d14f8.mp3","kr_niran_meet":"./media/kr_niran_meet.530863b885d433e5.mp3","kr_niran_name":"./media/kr_niran_name.3c6b165ad87e85f9.mp3","kr_niran_platform":"./media/kr_niran_platform.4ada598acde646ee.mp3","kr_niran_romance":"./media/kr_niran_romance.2594bd165b2730c9.mp3","kr_niran_space":"./media/kr_niran_space.fc95f390b592fe62.mp3","kr_niran_terms":"./media/kr_niran_terms.98159e185cb74a45.mp3","kr_niran_truth":"./media/kr_niran_truth.ced99d932daff7b7.mp3","kr_niran_voice":"./media/kr_niran_voice.0e2293595047f7ca.mp3","kr_niran_warm":"./media/kr_niran_warm.227054c48b444a86.mp3","kr_niran_water":"./media/kr_niran_water.ba000ae501e7a687.mp3","m1a":"./media/m1a.367abb025c72cdd6.jpg","m1b":"./media/m1b.8fae52daf75e6daf.jpg","m1c":"./media/m1c.00e4aca0a5926766.jpg","m2a":"./media/m2a.a9071c27229ba8cf.jpg","m2b":"./media/m2b.161d68acf656a9d0.jpg","m2c":"./media/m2c.808ca2a0070bb9be.jpg","m3a":"./media/m3a.860cc66099d218b5.jpg","m3b":"./media/m3b.8ff573156e2a5887.jpg","m3c":"./media/m3c.9c581fa42147bbd6.jpg","mali":"./media/mali.f6327157869685a8.jpg","mali2":"./media/mali2.669edce8159555a8.jpg","mali3":"./media/mali3.811b59070c07a892.jpg","mali4":"./media/mali4.9b97f3c9dc4da02c.jpg","market":"./media/market.2b6351e7cfea533e.jpg","mira":"./media/mira.abef2aa342dc899e.jpg","mira2":"./media/mira2.db32524a0f8df1e5.jpg","mira3":"./media/mira3.0959476f574ef6db.jpg","mira4":"./media/mira4.b399625c8f58fcbd.jpg","niran":"./media/niran.b668366820066e79.jpg","niran2":"./media/niran2.5ec5f128d4ce953d.jpg","niran3":"./media/niran3.c0bbf27f26a195ba.jpg","niran4":"./media/niran4.a0c0443d33ada226.jpg","norebang":"./media/norebang.b17b9a89dd0ecc54.jpg","pier":"./media/pier.487f2261ee4a2d31.jpg","portraits":"./media/portraits.39ccb570717dff0f.jpg","ramen":"./media/ramen.6be476c2bc375cc1.jpg","river":"./media/river.d10c3203e70b15bb.jpg","romance":"./media/romance.49a85cb97a6203a2.mp3","roof":"./media/roof.a5dfa593d1be1722.jpg","skybar":"./media/skybar.e88c0b0980d51d1e.jpg","studio":"./media/studio.74024ac8d436b4ee.jpg","surprise0":"./media/surprise0.4bd27ecd56bc413e.jpg","surprise1":"./media/surprise1.2d838f6239ba76e8.jpg","theme":"./media/theme.c193a05335ed4c4b.mp3","theme_doy":"./media/theme_doy.24ecb81bfa8f9715.mp3","theme_haeun":"./media/theme_haeun.0981f49a3806059a.mp3","theme_jiho":"./media/theme_jiho.9d4beeb24f840435.mp3","theme_mali":"./media/theme_mali.380a99bd6db30c58.mp3","theme_mira":"./media/theme_mira.939e2bd3490de33a.mp3","theme_niran":"./media/theme_niran.7d50e924f7ae7f90.mp3","tower":"./media/tower.867e39db4175bbad.jpg","tracks":"./media/tracks.0e200607e9460b85.jpg","v_bee_arrive":"./media/v_bee_arrive.2521c89d3d5d85a9.mp3","v_bee_boarding":"./media/v_bee_boarding.7065378616113045.mp3","v_bee_call":"./media/v_bee_call.00273c0a0130bf27.mp3","v_bee_intro":"./media/v_bee_intro.2d8314a6d47ba902.mp3","v_bee_knell":"./media/v_bee_knell.0a9b99acaaef73b6.mp3","v_bee_office_ask2":"./media/v_bee_office_ask2.d00b775b274c3dea.mp3","v_bee_office_mail":"./media/v_bee_office_mail.d5b99ff45dcf8b30.mp3","v_bee_office_other":"./media/v_bee_office_other.be14db6238060cd0.mp3","v_bee_office_quiet":"./media/v_bee_office_quiet.18cca7fc48e98540.mp3","v_bee_office_record":"./media/v_bee_office_record.784f5a937c3a182d.mp3","v_bee_reel":"./media/v_bee_reel.3b12403478f24bce.mp3","v_doy_answerDoor":"./media/v_doy_answerDoor.6cb7886794fda365.mp3","v_doy_distance":"./media/v_doy_distance.f803bc93ce79be34.mp3","v_doy_end":"./media/v_doy_end.3b251d7273d60320.mp3","v_doy_knock":"./media/v_doy_knock.4fbf8101e3a95297.mp3","v_doy_last_mail":"./media/v_doy_last_mail.455afce974e18548.mp3","v_doy_last_stay":"./media/v_doy_last_stay.2df5bc9f4dc1961e.mp3","v_doy_last_wind":"./media/v_doy_last_wind.274d63fba8796492.mp3","v_doy_market_bee":"./media/v_doy_market_bee.f44c56fd8ad7d41e.mp3","v_doy_market_later":"./media/v_doy_market_later.e561288a118c97cb.mp3","v_doy_market_mail":"./media/v_doy_market_mail.ec7003ebe613d5af.mp3","v_doy_platform":"./media/v_doy_platform.13c404ce8ce4c521.mp3","v_doy_promise_ask":"./media/v_doy_promise_ask.45473069ba73e5e5.mp3","v_doy_promise_ask2":"./media/v_doy_promise_ask2.a0363a4b3fa7352c.mp3","v_doy_promise_check":"./media/v_doy_promise_check.f2d3038a3ed40a56.mp3","v_doy_promise_desk":"./media/v_doy_promise_desk.289f1dcc6ae2a90a.mp3","v_doy_promise_mail":"./media/v_doy_promise_mail.0f37c533044f8168.mp3","v_doy_promise_other":"./media/v_doy_promise_other.7a74fcfeb66f992c.mp3","v_doy_promise_tea":"./media/v_doy_promise_tea.d60e826c0dd45144.mp3","v_doy_romance":"./media/v_doy_romance.1a8ca916e5875632.mp3","v_doy_terms":"./media/v_doy_terms.b0dca0ae1d3bad93.mp3","v_doy_truth":"./media/v_doy_truth.d01aa8272cb3cf70.mp3","v_haeun_blackout":"./media/v_haeun_blackout.e3f3fcd026441ac3.mp3","v_haeun_boat":"./media/v_haeun_boat.fd836af17f0378ab.mp3","v_haeun_distance":"./media/v_haeun_distance.aabec09a142db950.mp3","v_haeun_end":"./media/v_haeun_end.6fdd57828a03a462.mp3","v_haeun_fear":"./media/v_haeun_fear.47e7f6a2325437a9.mp3","v_haeun_friend":"./media/v_haeun_friend.d889861c3265984f.mp3","v_haeun_knock":"./media/v_haeun_knock.23940776c2c35d20.mp3","v_haeun_meet":"./media/v_haeun_meet.1164c16c148e9bae.mp3","v_haeun_name":"./media/v_haeun_name.11e1d5a2be9e52bb.mp3","v_haeun_romance":"./media/v_haeun_romance.b4b9dbd81ab9d96d.mp3","v_haeun_voice":"./media/v_haeun_voice.b6a27cbbd1867093.mp3","v_haeun_water":"./media/v_haeun_water.8f2f8140adb542a5.mp3","v_jiho_answerDoor":"./media/v_jiho_answerDoor.5a8e36cd84ad94d0.mp3","v_jiho_confide":"./media/v_jiho_confide.39528a6f54437170.mp3","v_jiho_last_ask2":"./media/v_jiho_last_ask2.917a046fbecbda8c.mp3","v_jiho_last_mail":"./media/v_jiho_last_mail.87ba544c360df8a5.mp3","v_jiho_last_wind":"./media/v_jiho_last_wind.54da420b08c3e00d.mp3","v_jiho_market_ask2":"./media/v_jiho_market_ask2.8dea00cb9a51293b.mp3","v_jiho_market_bee":"./media/v_jiho_market_bee.eb91d343e26dd714.mp3","v_jiho_market_cook":"./media/v_jiho_market_cook.6394a6877574d4fc.mp3","v_jiho_market_later":"./media/v_jiho_market_later.f397398cb5975d42.mp3","v_jiho_market_mail":"./media/v_jiho_market_mail.63fccfd3c8f6077a.mp3","v_jiho_market_other":"./media/v_jiho_market_other.52cf5ffd718bcba1.mp3","v_jiho_platform":"./media/v_jiho_platform.34d0d48959529721.mp3","v_jiho_promise_ask":"./media/v_jiho_promise_ask.e10407503e6c7460.mp3","v_jiho_promise_ask2":"./media/v_jiho_promise_ask2.ffae7763d1e45717.mp3","v_jiho_promise_check":"./media/v_jiho_promise_check.dc50d8c61759ce79.mp3","v_jiho_promise_desk":"./media/v_jiho_promise_desk.0163fe7cbc491832.mp3","v_jiho_promise_mail":"./media/v_jiho_promise_mail.a205caef5d0b7f70.mp3","v_jiho_promise_other":"./media/v_jiho_promise_other.89d2a97ce68ac3c3.mp3","v_jiho_promise_tea":"./media/v_jiho_promise_tea.09d2392e57850a1f.mp3","v_jiho_terms":"./media/v_jiho_terms.ef998a4d2f2f6887.mp3","v_jiho_truth":"./media/v_jiho_truth.7305c41f1994150e.mp3","v_jiho_water":"./media/v_jiho_water.287553f3d22b05a2.mp3","v_mali_last_all":"./media/v_mali_last_all.ea02a7e8158bd89e.mp3","v_mali_last_ask2":"./media/v_mali_last_ask2.36acc5b5aff46a61.mp3","v_mali_last_mail":"./media/v_mali_last_mail.9a29a4446905625a.mp3","v_mali_last_other":"./media/v_mali_last_other.ec5fb7b1f7388ecf.mp3","v_mali_last_space":"./media/v_mali_last_space.a4288e475983a0fe.mp3","v_mali_last_stay":"./media/v_mali_last_stay.e0fef09f1500eb3c.mp3","v_mali_last_talk":"./media/v_mali_last_talk.2fac31dc3ee05e15.mp3","v_mali_last_wind":"./media/v_mali_last_wind.15b72b4346441902.mp3","v_mali_market_ask2":"./media/v_mali_market_ask2.f949719dcbfd49fa.mp3","v_mali_market_bee":"./media/v_mali_market_bee.118e00d9e23f5835.mp3","v_mali_market_cook":"./media/v_mali_market_cook.545b9baa64f4b232.mp3","v_mali_market_later":"./media/v_mali_market_later.65bf046aa9bdf8b0.mp3","v_mali_market_mail":"./media/v_mali_market_mail.7c9cc97146c5afbf.mp3","v_mali_market_other":"./media/v_mali_market_other.0b9af25ab863c67e.mp3","v_niran_answerDoor":"./media/v_niran_answerDoor.219b9551bfa789db.mp3","v_niran_blackout":"./media/v_niran_blackout.206a5ef809879355.mp3","v_niran_boat":"./media/v_niran_boat.d5aec68438a3f081.mp3","v_niran_confide":"./media/v_niran_confide.f2984f3e8bbc9261.mp3","v_niran_distance":"./media/v_niran_distance.0e3f13585892a7be.mp3","v_niran_end":"./media/v_niran_end.9b9958b323fdf6ae.mp3","v_niran_fear":"./media/v_niran_fear.e50e02fe36a98fac.mp3","v_niran_friend":"./media/v_niran_friend.fdf537754e50a289.mp3","v_niran_knock":"./media/v_niran_knock.ef7b25f4058ad20b.mp3","v_niran_last_all":"./media/v_niran_last_all.87be625ac8fee2c6.mp3","v_niran_last_ask2":"./media/v_niran_last_ask2.d6e74a4fee8d3b7c.mp3","v_niran_last_mail":"./media/v_niran_last_mail.a8a69fe097db4a5c.mp3","v_niran_last_other":"./media/v_niran_last_other.5329ed3fd4221d15.mp3","v_niran_last_space":"./media/v_niran_last_space.1bdd259aaac43b19.mp3","v_niran_last_stay":"./media/v_niran_last_stay.2da5fe1e8c5d8df4.mp3","v_niran_last_talk":"./media/v_niran_last_talk.1c5fa67506835c60.mp3","v_niran_last_wind":"./media/v_niran_last_wind.57c7f217a0f306a3.mp3","v_niran_market_ask2":"./media/v_niran_market_ask2.d871d7695be8fdbb.mp3","v_niran_market_bee":"./media/v_niran_market_bee.4d550ebbcccbddc3.mp3","v_niran_market_cook":"./media/v_niran_market_cook.b550f6479da71aa0.mp3","v_niran_market_later":"./media/v_niran_market_later.081f501f7524c5d3.mp3","v_niran_market_mail":"./media/v_niran_market_mail.433449886c714d35.mp3","v_niran_market_other":"./media/v_niran_market_other.f8e3a4e3be5d41c2.mp3","v_niran_meet":"./media/v_niran_meet.cb391391949c6499.mp3","v_niran_name":"./media/v_niran_name.b6a45e460ce47d29.mp3","v_niran_platform":"./media/v_niran_platform.c05eb90245bd717f.mp3","v_niran_promise_ask":"./media/v_niran_promise_ask.b5b032f5e177e062.mp3","v_niran_promise_ask2":"./media/v_niran_promise_ask2.827df3357fcb89df.mp3","v_niran_promise_check":"./media/v_niran_promise_check.ebfe1a1c94427cdf.mp3","v_niran_promise_desk":"./media/v_niran_promise_desk.b109a0099bfcf7a0.mp3","v_niran_promise_mail":"./media/v_niran_promise_mail.591f6fbde8d2e7f4.mp3","v_niran_promise_other":"./media/v_niran_promise_other.bde58f7edf4f473d.mp3","v_niran_promise_tea":"./media/v_niran_promise_tea.1a8f56dc40a55277.mp3","v_niran_romance":"./media/v_niran_romance.147000ad69dea9e3.mp3","v_niran_terms":"./media/v_niran_terms.4a7ca2e99be12e52.mp3","v_niran_truth":"./media/v_niran_truth.77f2f4c90e961d9b.mp3","v_niran_voice":"./media/v_niran_voice.51d98e52ab7ceda7.mp3","v_niran_water":"./media/v_niran_water.a2469ba65b439f86.mp3"};
 function src(id){if(!refs[id]){
  if(!raw[id])throw Error('Missing image '+id);
  const data=atob(raw[id]),buf=new Uint8Array(data.length);
@@ -3493,7 +3497,7 @@ function game(){
  if(canContinue(s))tips='<div class="nextSeason">'+img('beach')+'<div><div class="mini">Part II · One year later</div><b>Seven Minutes</b><p>A reunion in Busan. A film you never entered. Your story continues with every choice intact.</p></div></div>';
  return '<div class="page playing '+(d.picker?'picking':'')+(end?' finished':'')+'">'+nav(true)+progress+liveStage(s,d)+
  '<section class="playArea liveText"><article>'+head+'<div class="pageSplit"><div class="sceneRead">'+(end?(s.ending.part===2?'<div class="echo">'+star()+'<div>'+esc(s.ending.closing)+'</div></div>':'')+'<div class="mini finale">'+star()+(canContinue(s)?' Part I':' Part II')+' ending · '+(s.ending.person?cast[s.ending.person].first:jobs[s.p.job].short)+'</div>':msg)+'<h2>'+esc(d.title)+'</h2>'+
- (usReunion(s)?B('us:station',icon('play',17)+' Play the station reunion','usNow'):'')+narrative(d,s)+'<div class="gfSlot">'+gifting.storyButton(s,d)+'</div>'+stillLink(s)+tips+'</div><div class="chooseBeat">'+(end?fin:actions(d,s))+badges+(replayable().length?B('skip',icon('play',15)+' Skip read scenes','skipBtn quiet'):'')+'</div></div></article></section></div>'
+ (usReunion(s)?B('us:station',icon('play',17)+' Play the station reunion','usNow'):'')+narrative(d,s)+surprises.slot(s,d)+'<div class="gfSlot">'+gifting.storyButton(s,d)+'</div>'+stillLink(s)+tips+'</div><div class="chooseBeat">'+(end?fin:actions(d,s))+badges+(replayable().length?B('skip',icon('play',15)+' Skip read scenes','skipBtn quiet'):'')+'</div></div></article></section></div>'
 }
 
 
@@ -3673,7 +3677,10 @@ function libValidate(file){
    const r=s.r[id];check(plain(r,['h','t','a','k','v','j','b'])&&stat(r.h)&&stat(r.t)&&Object.values(r).every(stat));
   }
   flatMap(f,512);
-  for(const key of Object.keys(f))if(key.startsWith('gift_'))check(gifting.decode(key,f[key]));
+  for(const key of Object.keys(f)){
+   if(key.startsWith('gift_'))check(gifting.decode(key,f[key]));
+   if(key.startsWith('surprise_'))check(surprises.decode(key,f[key]));
+  }
   for(const k of ['previous','leftAtPier','partner','dance','seat','kiss','promise','friends','memento','supper','balcony','homeTalk',
    'other','rival','mobMarketWho','mobBalcony','mobShore','mobStorm','mobBeach']){
    if(f[k]!=null)check(hero(f[k]));
@@ -3890,7 +3897,7 @@ function momentsPanel(id){
 }
 function bondDetail(s,id){
  const m=bondOf(s,id),status=m.b>=2?'Something still hurts. Give it a name before making another promise.':m.j>=2?'A question about someone else is still hanging in the air.':id===s.who&&s.f.arcResult==='apart'?'There’s a need for space after the last decision.':id===s.who&&s.f.restored&&!s.f.follow?'A promise to follow up on the beach.':m.v>=3&&m.k>=2?'You’ve been making plans and following through.':m.a>=2?'You’re beginning to notice the little things.':'There’s more to learn about each other.';
- return '<div class="bdetail"><div class="mini">'+cast[id].first+' · Between you</div><div class="traits">'+[['Affection',m.a],['Compatibility',m.v],['Commitment',m.k]].map(([l,v])=>'<span>'+l+'<meter min="0" max="12" value="'+v+'"></meter></span>').join('')+'</div><p>'+esc(status)+'</p></div>'+gifting.album(s,id)
+ return '<div class="bdetail"><div class="mini">'+cast[id].first+' · Between you</div><div class="traits">'+[['Affection',m.a],['Compatibility',m.v],['Commitment',m.k]].map(([l,v])=>'<span>'+l+'<meter min="0" max="12" value="'+v+'"></meter></span>').join('')+'</div><p>'+esc(status)+'</p></div>'+surprises.album(s,id)+gifting.album(s,id)
 }
 // Fingerprint the visible exchange as well as its choices and consequences.
 // Different scenes at the same story node must not be skipped.
@@ -3913,7 +3920,7 @@ function replayable(){
  let s=run.s,ep=scene(s).ep;
  for(let i=0;i<20;i++){
   const d=scene(s);
-  if(s.node==='flowers'||d.picker||d.ep!==ep||s.node==='end')break;
+  if(s.node==='flowers'||(typeof surprises!=='undefined'&&surprises.story(s,d))||d.picker||d.ep!==ep||s.node==='end')break;
   const bits=db.read[readKey(s,d)];
   if(!bits||(bits&(bits-1)))break;
   const c=d.options[Math.log2(bits)];
@@ -4438,7 +4445,7 @@ function cinemaUI(s,d,beats,i){
  const voice=person?B('speak',icon('music',16)+esc(btNames(person)),'vocal','aria-label="Replay or stop voice"'):'';
  const title='<div class="cinTitle"><span>'+esc(d.title)+'</span>'+voice+'<small>'+(beat?(i+1)+' / '+n:'Choose')+'</small></div>';
  const back=B('beat:prev',icon('back',19),'cinBack','aria-label="Previous caption" '+(!i?'disabled':''));
- if(!beat)return '<div class="cinTitle cinAsk">'+back+'<span>'+esc(d.title)+'</span><small>Your choice</small></div><div class="liveText cinReplies">'+actions(d,s)+'</div>';
+ if(!beat)return '<div class="cinTitle cinAsk">'+back+'<span>'+esc(d.title)+'</span><small>Your choice</small></div><div class="liveText cinReplies">'+surprises.slot(run.s,d)+actions(d,s)+'</div>';
  return title+'<div class="cinLine">'+back+B('beat:next','<span aria-live="polite">'+esc(beat.caption)+'</span><i>'+icon(i+1===n?'list':'go',22)+'</i>','cinAdvance '+(beat.echo?'cinEcho':''),'title="Continue"')+'</div>'
 }
 
@@ -5771,6 +5778,384 @@ const gifting=(()=>{
  return {action,canGive,button,storyButton,dateButton,dateLater,remember,album,chat,messages,decode,art,market}
 })();
 
+const surpriseLines = {
+  jiho: [
+    {
+      title: 'A gold paper star',
+      offer: 'Jiho opens his fist to reveal a tiny folded gold star. One point is still tucked under his thumb.',
+      note: 'I made you a lucky star. Please overlook its remarkably short left leg.',
+      thanks: 'Jiho beams. “I was hoping you’d keep it. The first six came out looking like dumplings.”',
+      ask: '“Grandma folds one before every audition. I still have the one she made when I tried out for a tree.”',
+      friend: 'I’m starting a little constellation for my friends. You get the first star.'
+    },
+    {
+      title: 'A daisy in blue',
+      offer: 'Jiho draws a single white daisy from his sleeve. Its blue ribbon catches on his watch.',
+      note: 'I spent ten minutes learning the trick. I hope the flower survived.',
+      thanks: 'He takes a bow, checks his sleeve and laughs. A tiny loop of blue is still peeking out.',
+      ask: '“They always hand me flowers after a show. I wanted to be the one waiting at the stage door for once.”',
+      friend: 'I vote we make flowers for friends an everyday thing. Even on boring Tuesdays.'
+    },
+    {
+      title: 'Sunflowers and cinema tickets',
+      offer: 'Jiho parts the sunflowers to show you two faded cinema tickets. The seat numbers are still legible.',
+      note: 'I’d love to take you on a date where my face stays off the screen.',
+      thanks: '“Row G, seats four and five.” He knows them by heart. “The spring in five squeaks at all the sad bits.”',
+      ask: '“Grandma and I sat there for my first film. You could only see my elbow. She bought flowers anyway.”',
+      friend: 'I’m lucky to have a friend I can sit with through the worst films. Even mine.'
+    }
+  ],
+  mira: [
+    {
+      title: 'A golden crescent bookmark',
+      offer: 'Mira hooks a gold crescent over the edge of a card. “A bookmark for when you finally give in to sleep.”',
+      note: 'I hope this buys you one more chapter. I’m a terrible influence.',
+      thanks: 'Mira lowers her voice. “If anyone asks, we both put our books down at a reasonable hour.”',
+      ask: '“I sign my little stories with a moon. I liked the idea of one wandering into somebody else’s book.”',
+      friend: 'I need a friend who’ll read the good bits aloud. Villain voices encouraged.'
+    },
+    {
+      title: 'Pink tulips',
+      offer: 'Mira presents a bunch of pink tulips. One stem curves out of line and she gives it a fond little tap.',
+      note: 'I picked the ones that seemed to have somewhere to be.',
+      thanks: '“Keep an eye on that one.” Mira points out the crooked tulip. “I’ve cast her as the runaway bride.”',
+      ask: '“They kept turning toward the shop window. I used to do that during piano lessons. I wanted to play outside.”',
+      friend: 'I’m glad I found a friend who’ll let me make up stories about flowers.'
+    },
+    {
+      title: 'Hydrangeas and a storybook',
+      offer: 'Mira lifts a tiny lavender book out of the lilac hydrangeas. Her hand stitches run crookedly down its spine.',
+      note: 'I wrote a love story. I was thinking of you when I wrote the good parts.',
+      thanks: 'Mira exhales. “I put my name inside the cover.” She opens it. “In very small letters.”',
+      ask: '“I used to bind my stories with hairpins between takes. I wanted you to have a copy that wouldn’t bite.”',
+      friend: 'I wrote my friend a whole adventure. You’ll know which character is you.'
+    }
+  ],
+  doy: [
+    {
+      title: 'A pocketful of sea',
+      offer: 'Doyun holds out a small print by its white edges. A wave hangs just short of breaking.',
+      note: 'I left a little sky at the top so you’d have somewhere to rest your eyes.',
+      thanks: 'He turns the print over. In one corner he’s penciled the exact minute the wave broke.',
+      ask: '“It was a noisy day. I put that print on my desk and the room got quieter. Thought you might like one.”',
+      friend: 'I wish I could give my friend a whole afternoon off. Here’s a pocket-sized one.'
+    },
+    {
+      title: 'A blue iris',
+      offer: 'Doyun turns a blue iris by the stem. A fine yellow stripe comes into view. “There. That’s the angle.”',
+      note: 'I tried to get this blue on film. You should see it for yourself.',
+      thanks: 'Doyun catches himself framing the flower with his fingers. He drops his hands, smiling. “Old habit.”',
+      ask: '“My first lens had a stuck iris. Dad drew me a flower to explain how it opened. Same little folds.”',
+      friend: 'I saved a friend the best blue I’ve seen all year. The sky came second.'
+    },
+    {
+      title: 'Anemones and a camera charm',
+      offer: 'Doyun lifts a silver camera charm from the white anemones. It has a viewfinder the size of a pinhole.',
+      note: 'I’m falling for you. It took me a long time to write that without crossing it out.',
+      thanks: '“Try the shutter.” The little button gives a satisfying click. Doyun waits for you to do it again.',
+      ask: '“It looks like my first camera. I’d carry it around empty just to show people what I could see.”',
+      friend: 'I’m glad we’re friends. You see things I’d walk right past.'
+    }
+  ],
+  haeun: [
+    {
+      title: 'A red silk bow',
+      offer: 'Haeun fishes a little red silk bow from a hidden pocket and smooths both tails against her palm.',
+      note: 'I saved this scrap of silk for three years. Today I knew what to make.',
+      thanks: '“If anyone asks, the uneven tails are deliberate.” Haeun gives the shorter one a discreet tug.',
+      ask: '“It’s the lining of my red jacket. I cut an extra pocket and had just enough left for this.”',
+      friend: 'I’m making my friends very easy to find in a crowd. Look for red.'
+    },
+    {
+      title: 'Peach ranunculus',
+      offer: 'Haeun loosens the paper around a bunch of peach ranunculus until the outer petals spring free.',
+      note: 'I counted forty layers on one flower before I lost my place. See if you can beat me.',
+      thanks: 'Haeun checks a bloom for creases, then catches herself. “I nearly offered to steam it for you.”',
+      ask: '“I spent a week trying to get a skirt to flare like that. I thought you should meet the designer.”',
+      friend: 'I’m prescribing flowers and a day off for a friend. I’ll write you a note.'
+    },
+    {
+      title: 'Camellias and embroidered linen',
+      offer: 'Haeun unfolds an ivory handkerchief beneath the pink camellias. Tiny pink blossoms are stitched into one corner.',
+      note: 'I stitched these on the train. I kept wishing you were in the seat beside me.',
+      thanks: '“You can use it, you know.” Haeun smiles. “I sewed every petal on twice. It’ll survive the wash.”',
+      ask: '“I drew the flowers on the back of a train ticket. It took three evenings to get the pink right.”',
+      friend: 'I’d save you the window seat on any train. That’s what friends are for.'
+    }
+  ],
+  niran: [
+    {
+      title: 'A butter cookie',
+      offer: 'Niran unfolds a paper bag just far enough for you to smell a warm butter cookie. “Quality inspection?”',
+      note: 'I saved you the one with the crispest edges. It took considerable self-control.',
+      thanks: 'Niran tips the bag toward you. “There’s a very respectable second helping in crumbs at the bottom.”',
+      ask: '“Mum gave me one on my first kitchen shift. She said you should have something good before the rush.”',
+      friend: 'I like a friend who can keep a secret. The secret is more butter.'
+    },
+    {
+      title: 'Sprigs of jasmine',
+      offer: 'Niran peels back a damp cloth to reveal three jasmine sprigs. One white bud is just beginning to open.',
+      note: 'I picked these before the kitchen woke up. That’s my favorite hour.',
+      thanks: 'He looks down at the empty cloth and grins. “My hands are going to smell wonderful all afternoon.”',
+      ask: '“Mum put a sprig on every table, even the one by the bins. She said everyone deserves a good table.”',
+      friend: 'I’m saving a good table for a friend. You’ll know it by the jasmine.'
+    },
+    {
+      title: 'Orchids and mango jam',
+      offer: 'Niran reaches behind a spray of white orchids and produces a little jar of homemade mango jam.',
+      note: 'I’d like to make you breakfast sometime. I’m asking you on a date, in case I mumble.',
+      thanks: '“Ignore the label.” Under his neat handwriting, an earlier draft reads, in large letters, DO NOT EAT.',
+      ask: '“Mum and I argued over the last lime. Try a spoonful. If it makes you wink, you’ll know I won.”',
+      friend: 'I made this for a friend who deserves breakfast in bed. You supply the toast.'
+    }
+  ],
+  mali: [
+    {
+      title: 'A yellow guitar pick',
+      offer: 'Mali taps a yellow guitar pick against her thumbnail twice, then holds it out to you for the next beat.',
+      note: 'I found you a little piece of sunshine. It also plays bass.',
+      thanks: 'She taps out two more beats on her knee. “That’s your cue. Anything you like on three.”',
+      ask: '“I used one just like it for my first solo. Dropped it twice. Yellow’s easy to spot under a piano.”',
+      friend: 'I’m recruiting friends for a band. You can play one note and still get a solo.'
+    },
+    {
+      title: 'Violet freesias',
+      offer: 'Mali fans out the violet freesias like a row of little trumpets. “Ready for your fanfare?”',
+      note: 'I thought you deserved a brass section of your own. This one fits in a glass.',
+      thanks: 'Mali plays a magnificent three-note fanfare through pursed lips, then applauds you with both hands.',
+      ask: '“The florist was humming a tune I wrote years ago. I had to bring you a souvenir.”',
+      friend: 'I’d like to give my friend a standing ovation. These will have to stand in for me.'
+    },
+    {
+      title: 'Gerberas and a melody',
+      offer: 'Mali tucks a tiny pink music box among gerberas the exact same shade. She winds the key just one turn.',
+      note: 'I have a crush on you. There, I finally said it before the chorus.',
+      thanks: 'She points to the lid. “Rest a finger there. You can feel the little teeth catching on every note.”',
+      ask: '“It plays the tune I hum when I’m happy. I didn’t know I did that until I heard it on a recording.”',
+      friend: 'I’m glad you’re my friend. Here’s a pocket concert for the long ride home.'
+    }
+  ]
+};
+
+// A small reminder on the beach, drawn from the actual gifts that survived this branch.
+const surpriseEchoes={
+ jiho:[
+  'The gold paper star slips out of your wallet. Jiho catches it before the wind does. “Still got that short leg.”',
+  'Jiho recognizes the blue ribbon from the daisy, now tied around your keys. “I wondered where that went.”',
+  'You show Jiho where you keep the two cinema tickets. He points out the seats, then draws a screen in the sand.'
+ ],
+ mira:[
+  'Mira spots the gold crescent peeking out of your book. “How late did you stay up this time?”',
+  'A pink petal falls out of your book. For a moment you both remember the tulip that refused to stand straight.',
+  'Mira catches you rereading her little lavender book. “Page nine again?” You’ve nearly worn through the thread there.'
+ ],
+ doy:[
+  'You hold Doyun’s print up to the water. For half a second, the waves on either side of the white border match.',
+  '“There.” Doyun points to a line of blue along the horizon. You know the shade. It’s the iris he gave you.',
+  'You point the silver camera charm at Doyun. He stands perfectly still until you press the tiny shutter.'
+ ],
+ haeun:[
+  'The red bow on your bag comes loose in the breeze. Haeun talks you through the knot this time.',
+  'A peach-colored cloud opens into layer after layer. “Like the flowers,” you say. Haeun is already counting.',
+  'You brush a grain of sand off the embroidered handkerchief. Haeun shows you where she hid the last knot under a petal.'
+ ],
+ niran:[
+  'The smell of warm butter drifts over from a stall. “Crispy edges,” you say at exactly the same moment as Niran.',
+  'A vendor walks past with jasmine. The scent takes you straight back to the little white buds Niran put in your hands.',
+  '“One more lime next time?” Niran asks. You can still taste the first spoonful of the mango jam.'
+ ],
+ mali:[
+  'You tap Mali’s yellow guitar pick against your thumbnail. She answers on the offbeat without looking up.',
+  'You spot violet freesias outside a shop and hum a little fanfare. Mali takes the harmony.',
+  'You hum three notes from the pink music box. Mali finishes the tune, right down to the little click at the end.'
+ ]
+};
+
+// Received gifts are offers made by a character, independent of the player's
+// gift menu. Repainting, reading a message and opening a card are all read-only.
+const surprises=(()=>{
+ const rows=['jiho','mira','doy','haeun','niran','mali'];
+ const cue={
+  jiho:'“Close your eyes for one second?”',
+  mira:'“I was saving this part for you.”',
+  doy:'“Wait. The light is just right.”',
+  haeun:'“Guess what’s in my pocket.”',
+  niran:'“I saved you something.”',
+  mali:'“Listen. That little rustle?”'
+ };
+ const pass={
+  jiho:'Jiho slips it away. “Of course. Still glad I got to see you.”',
+  mira:'Mira smiles and puts it away. “We can leave that page blank.”',
+  doy:'Doyun nods. “Sure.” He puts it away and lets the quiet settle.',
+  haeun:'“Of course.” Haeun tucks it neatly away and changes the subject.',
+  niran:'Niran puts it away. “Thanks for saying what you wanted.”',
+  mali:'“I hear you.” Mali puts it away and picks up the tune she was humming.'
+ };
+ const beats=new Set(['sing','books','minute','picnic','kitchen','stayUp','curtain','shore','date_walk','date_play','date_game','date_window','afterShow','moon','depart']);
+ const key=(id,tier)=>'surprise_'+id+'_'+tier;
+ const replies=['thanks','ask','decline'];
+ const line=g=>surpriseLines[g.actor][g.tier];
+ const note=g=>g.friend?line(g).friend:line(g).note;
+ const answer=g=>g.reply==='decline'?pass[g.actor]:line(g)[g.reply];
+ function decode(k,v){
+  const m=/^surprise_([a-z]+)_([012])$/.exec(k);
+  if(!m||!rows.includes(m[1])||typeof v!=='string')return;
+  const [num,reply,tone,bg,...extra]=v.split(':');
+  if(extra.length||!/^[1-9]\d?$/.test(num)||Number(num)>episodes.length||!replies.includes(reply)||
+    !['friend','note'].includes(tone)||!Object.hasOwn(locations,bg))return;
+  return {actor:m[1],tier:Number(m[2]),ep:Number(num),reply,friend:tone==='friend',bg}
+ }
+ function history(s,id){
+  return [0,1,2].map(t=>decode(key(id,t),s.f[key(id,t)])).filter(Boolean).sort((a,b)=>b.ep-a.ep)
+ }
+ function remember(s,g){
+  const k=key(g.actor,g.tier);
+  if(!Object.hasOwn(s.f,k))s.f[k]=[g.ep,g.reply,g.friend?'friend':'note',g.bg].join(':')
+ }
+ // A high chemistry score by itself never triggers an intimate keepsake.
+ function level(s,bond){
+  const b=bondOf(s);
+  if(bond==='friend')return s.f.wrap==='friend'&&b.t>=8&&b.a>=4?2:b.t>=5&&b.a>=2?1:0;
+  if(bond!=='slow'&&b.t>=4&&b.a>=4&&(b.k>=2||bond==='steady'))return 2;
+  if(bond==='slow'||bond==='steady'||b.t>=3&&b.a>=2)return 1;
+  return 0
+ }
+ function offer(s,ep,bg,bond){
+  const actor=s.who,f=s.f;
+  if(!actor||s.ending||bond==='apart'||conflictOpen(s)||f['usAt_'+actor]===s.node&&f['usChoice_'+actor]==='stepback')return;
+  if(!f.wrap&&(f.intimacy==='space'||f.side==='space'&&s.node==='promise')||
+     f.wrap&&(f.close==='pause'||f.slowDown||['alone','distance','mend'].includes(f.vowPlan)))return;
+  const old=history(s,actor);
+  if(old.some(g=>ep-g.ep<(g.reply==='decline'?3:2)))return;
+  const cap=level(s,bond);
+  // Pick a different, appropriate gift next time. Never reroll the same scene.
+  const tier=[2,1,0].find(i=>i<=cap&&!old.some(g=>g.tier===i));
+  if(tier===undefined)return;
+  return {actor,tier,ep,bg,friend:bond==='friend'}
+ }
+ function story(s,d){
+  if(!s?.who||!beats.has(s.node)||d.picker||d.thread||s.ending||companion(s,d)!==s.who)return;
+  const bond=usBond(s);
+  if(bond==='friend'){
+   if(!['curtain','shore','date_walk','date_play','date_game','depart'].includes(s.node))return
+  }else if(!btRomanceOptions(s,s.who).heart)return;
+  if(s.node==='picnic'&&s.f.previous&&s.f.previous!==s.who)return;
+  if(s.node==='minute'&&(s.f.push||s.f.date!=='work'))return;
+  if(callback(s))return;
+  return offer(s,d.ep,d.bg,bond)
+ }
+ const rehearsal=new Map();
+ function date(q){
+  if(!q||q.received||q.previous==='stepback'||q.bond==='apart'||q.style==='guarded'||
+    !['answer','reply','end'].includes(q.phase))return;
+  // Some characters wait until a song, walk or conversation has ended.
+  if(q.phase==='answer'&&['norebang','beach','skybar','inn'].includes(q.place))return;
+  if(q.phase==='end'&&q.place==='blossom'&&q.choice===0&&!q.apart)return;
+  if(!q.preview){
+   if(run?.s.who!==q.actor||!usAllowed(run.s))return;
+   return offer(run.s,scene(run.s).ep,q.place,q.bond)
+  }
+  // Standalone dates use the chosen relationship, never an active save.
+  const max={steady:2,slow:1,fresh:0,friend:1}[q.bond];
+  const count=rehearsal.get(q.actor+q.bond)||0;
+  const tier=q.bond==='friend'?count%2:max-count%(max+1);
+  return {actor:q.actor,tier,ep:q.screen.ep,bg:q.place,friend:q.bond==='friend'}
+ }
+ function art(g){
+  const i=rows.indexOf(g.actor);
+  return '<span class="srArt" role="img" aria-label="'+esc(line(g).title)+'" style="background-image:url('+src('surprise'+Math.floor(i/3))+');background-position:'+g.tier*50+'% '+i%3*50+'%"></span>'
+ }
+ function invite(g){
+  if(!g)return '';
+  return B('surprise:open','<span class="srSeal">'+icon('gift',21)+'</span><span><b>A surprise from '+cast[g.actor].first+'</b><small>'+esc(cue[g.actor])+'</small></span><span class="srUnwrap">Open '+icon('go',14)+'</span>','srInvite')
+ }
+ function slot(s,d){
+  const g=story(s,d);
+  return g?'<div class="srSlot">'+invite(g)+'</div>':''
+ }
+ function dateCard(q){
+  if(q.received&&q.received.reply!=='decline'&&q.phase==='end'){
+   return B('surprise:review',art(q.received)+'<span>From '+q.name+' · '+esc(line(q.received).title)+'</span>'+icon('go',14),'srReceipt')
+  }
+  return invite(date(q))
+ }
+ function album(s,id){
+  const kept=history(s,id).filter(g=>g.reply!=='decline');
+  if(!kept.length)return '';
+  return '<div class="srAlbum"><div class="mini">Gifts from '+cast[id].first+'</div>'+kept.map(g=>
+   B('surprise:read:'+key(id,g.tier),art(g)+'<span><b>'+esc(line(g).title)+'</b><small>'+esc(locations[g.bg])+' · Ep '+pad(g.ep)+'</small></span>'+icon('go',15))).join('')+'</div>'
+ }
+ function sceneArt(g){
+  return '<div class="srScene">'+img(g.bg,'','srBackdrop')+img(datePortrait(g.actor,g.ep),cast[g.actor].first,'srFace')+art(g)+'</div>'
+ }
+ function paper(g){
+  return '<div class="srNote">'+esc(note(g))+'<span>— '+cast[g.actor].first+'</span></div>'
+ }
+ function details(g){
+  const card=sceneArt(g)+'<h3>'+esc(line(g).title)+'</h3><p class="srOffer">'+esc(line(g).offer)+'</p>'+paper(g);
+  return card
+ }
+ let pending=null;
+ function current(){
+  const q=view==='unspoken'?unspoken.shot:null;
+  const owner=q||(view==='game'&&run?.s);
+  if(!owner)return;
+  const g=q?date(q):story(owner,scene(owner));
+  if(g)return {owner,g,q}
+ }
+ function open(){
+  if(panel.open)return;
+  pending=current();if(!pending)return;
+  const {g}=pending;
+  panelUI('surprise','From '+cast[g.actor].first,details(g)+
+   '<div class="srChoices">'+B('surprise:thanks','Thank them & keep it','primary')+
+   B('surprise:ask','Keep it & ask why','secondary')+'</div>'+
+   B('surprise:decline','Politely decline','srDecline'),'srPanel srReveal');
+  soundMix.sound('rustle',.42);soundMix.sound('chime',.27)
+ }
+ function respond(reply){
+  const now=current();
+  if(!pending||mode!=='surprise'||!panel.open||now?.owner!==pending.owner||now.g.tier!==pending.g.tier)return;
+  const {g,q}=pending;pending=null;g.reply=reply;
+  const who=cast[g.actor].first,keep=reply!=='decline';
+  if(q){
+   if(q.preview)rehearsal.set(q.actor+q.bond,(rehearsal.get(q.actor+q.bond)||0)+1);
+   unspoken.receiveSurprise(g)
+  }else{
+   const s=run.s,x=copy(s);
+   remember(x,g);
+   if(run.trail.length<490)run.trail.push({s,label:'Together · '+(keep?line(g).title+' from '+who:'Declined a gift from '+who)});
+   run.s=x;persist();
+   // Keep the conversation, scroll position and current Cinema caption in place.
+   for(const el of root.querySelectorAll('.srSlot'))el.remove()
+  }
+  const status=!keep?'':q?q.preview?'This date is separate from your story.':'Choose Remember & return to keep it in your journal.':'Revisit this gift in Journal → Bonds.';
+  panelUI('surpriseDone',who,
+   (keep?sceneArt(g):img(datePortrait(g.actor,g.ep),who,'srGoodbye'))+
+   '<p class="srReply">'+esc(answer(g))+'</p>'+(status?'<p class="srStatus">'+status+'</p>':'')+
+   cont('surprise:back','Back to the scene','fill'),'srPanel')
+ }
+ function read(g,back){
+  if(!g||g.reply==='decline')return;
+  panelUI('surpriseRead','From '+cast[g.actor].first,details(g)+'<p class="srReply">'+esc(answer(g))+'</p>'+
+    B(back,icon('back',15)+(back==='journal:cast'?'Back to Bonds':'Back to the date'),'secondary fill'),'srPanel')
+ }
+ function action(k,w){
+  if(k==='open')open();
+  else if(replies.includes(k))respond(k);
+  else if(k==='back'&&['surpriseDone','surpriseRead'].includes(mode))hide();
+  else if(k==='read'&&run&&['journal','person'].includes(mode))read(decode(w,run.s.f[w]),'journal:cast');
+  else if(k==='review'&&view==='unspoken')read(unspoken.shot?.received,'surprise:back')
+ }
+ function callback(s){
+  if(!s.who||!['shore','moon'].includes(s.node)||conflictOpen(s)||s.f.slowDown||s.f.close==='pause')return '';
+  const firstFilm=s.node==='shore';
+  const gift=history(s,s.who).find(g=>g.reply!=='decline'&&(firstFilm?g.ep<=8:g.ep>=9&&g.ep<15));
+  return gift?surpriseEchoes[gift.actor][gift.tier]:''
+ }
+ return {action,story,slot,album,dateCard,remember,decode,callback}
+})();
+
 function usSettings(row){
  return row('Korean voices', 'us:ko',db.korean)+row('Cinematic bars','us:bars',db.bars)
 }
@@ -5794,7 +6179,7 @@ const unspoken=(()=>{
    const done=!preview&&s.f['usSpot_'+s.who+'_'+id];
    return simple('go:'+id,img(id)+'<span><small>'+esc(place)+'</small><b>'+esc(title)+'</b></span>'+icon(done?'yes':'play',16),'usCard')
   });
-  const caption=preview?'Pick a date and a partner. Give a gift when the conversation opens. Your story and saves stay as they are.':'With '+cast[s.who].first+' · Finish a scene to keep a memory in your journal. These are imagined dates outside the episode timeline.';
+  const caption=preview?'Pick a date and a partner. You can give a gift, and your date might surprise you too. Your story and saves stay as they are.':'With '+cast[s.who].first+' · Finish a scene to keep a memory in your journal. These are imagined dates outside the episode timeline.';
   panelUI('usGallery','Unspoken Feelings','<p class="usIntro">'+caption+'</p>'+selection+'<div class="usTools">'+swap+simple('ko',icon('music',14)+(db.korean?'Korean voice':'Subtitles only'),'usDub')+'</div><div class="usGrid">'+dates.join('')+'</div>','usAlbum')
  }
  function dress(){
@@ -5916,6 +6301,7 @@ const unspoken=(()=>{
    html='<div class="usEyebrow">'+(q.reunion?'Incoming call · Festival office':'Afterwards')+'</div><p class="usWords">'+strip(q.ending)+'</p>'+gifting.dateLater(q)+'<div class="usReplies">'+
     (preview?chip('startAgain','Play again')+chip('list','Other dates',true):chip('keep','Remember & return',true))+(!preview?chip('exit','Leave without saving'):chip('exit','Home'))+'</div>'
   }
+  html+=surprises.dateCard(q);
   lower.innerHTML=html;lower.scrollTop=0;
  }
  function reunionOptions(q){
@@ -5948,7 +6334,7 @@ const unspoken=(()=>{
   const q=item;q.ending=q.row[7];
   if(q.reunion)soundMix.sound('ring',.5);
   if(q.place==='portraits')soundMix.sound('shutter',.58);
-  if(q.place==='blossom'&&!q.apart&&q.choice===0)q.ending='Inside your notebook you find a little blossom pendant on a chain. You slip it on.';
+  if(q.place==='blossom'&&!q.apart&&q.choice===0&&!q.received)q.ending='Inside your notebook you find a little blossom pendant on a chain. You slip it on.';
   if(q.place==='ramen'&&!q.apart&&q.choice===1)q.ending='You order a coffee with extra milk. {n} repeats the order quietly, as if learning a line.';
   if(q.previous==='stepback'&&!q.reunion)q.ending='You head home separately. Near midnight a message arrives. “Thanks for telling me what you needed.”';
   if(q.reunion||q.previous==='stepback')soundMix.score33(actor,q.place,true);
@@ -5959,9 +6345,10 @@ const unspoken=(()=>{
   if(preview||!q||q.phase!=='end'||run?.s.who!==actor||!usAllowed(run.s))return;
   const s=run.s,x=copy(s),f=x.f,place=q.place,flag='usSpot_'+actor+'_'+place;
   const first=!f[flag];
+  if(q.received)surprises.remember(x,q.received);
   if(q.gift)gifting.remember(x,scene(s).ep,actor,q.gift);
   delete f['usTold_'+actor];f[flag]=q.previous||'quiet';f['usAt_'+actor]=s.node;f['usLast_'+actor]=place;f['usChoice_'+actor]=q.previous;
-  if(place==='blossom'&&q.choice===0&&!q.apart)f.usChain=actor;
+  if(place==='blossom'&&q.choice===0&&!q.apart&&!q.received)f.usChain=actor;
   if(place==='ramen'&&q.choice===1&&!q.apart)f.usTea=actor;
   if(q.used.some(k=>['hold','hug','stroll','kiss'].includes(k)))f.usHand=actor;
   if(first&&!q.apart&&!q.reunion){
@@ -6077,7 +6464,12 @@ const unspoken=(()=>{
   if(!seen.length)return '';
   return '<div class="usMemos"><div class="mini">Memories with '+cast[id].first+'</div>'+seen.map(k=>B('travel:'+k,img(k)+'<span>'+btOutings[k][1]+'<small>'+esc(label(f['usSpot_'+id+'_'+k],id)||'A shared moment')+'</small></span>'+icon('go',14))).join('')+'</div>'
  }
- return {get shot(){return item},receiveGift(gift){item.gift=gift;draw()},action,after,tick,key,memories}
+ function receiveSurprise(g){
+  item.received=g;
+  if(item.phase==='end'&&item.place==='blossom'&&item.choice===0)item.ending=item.row[7];
+  draw()
+ }
+ return {get shot(){return item},receiveSurprise,receiveGift(gift){item.gift=gift;draw()},action,after,tick,key,memories}
 })();
 
 const key='between.takes.1',blank={run:null,slots:[null,null,null],ends:{},places:{},large:false,still:false,volume:72,dialogVolume:92,scoreVolume:56,fxVolume:62,korean:true,bars:true};
@@ -6186,7 +6578,7 @@ function endingGuide(){
 function settings(){
  const row=(s,k,b)=>'<div class="setting"><span>'+s+'</span>'+B(k,b?'On':'Off','smallBtn '+(b?'sel':''),'aria-pressed="'+!!b+'"')+'</div>';
  panelUI('settings','Settings',row('Game audio','music',playing)+usSettings(row)+mixerUI()+row('Larger story text','large',db.large)+row('Reduce motion','still',db.still)+
- '<p class="muted">Choose Unspoken Feelings on the title screen to explore dates separately. During a story, the Dates button opens scenes with your current partner. Look for Give a gift during a quiet moment. You can give one per person per episode. Remember &amp; return keeps a date’s gift in Journal → Bonds. Read their message later in Phone → Chats. Select Korean for voiced specials and selected story lines. Other story clips use the original English audio. Tap Cinema to play a conversation one line at a time. Drag to explore the scenery. Tap the eye to switch between portraits and a clear view of the location. Tap the pink play button for a shared activity. Choose Interact to dance, pose or walk with your date. Shared moments unfold as illustrated scenes. Pause or replay a moment beside the camera controls. Walk with A and D or the arrow buttons. Press 1–6 to choose, J for your journal and Esc to exit. Voices play on selected lines. All dialogue is captioned.</p><div class="aboutBtns">'+B('about','About the game','quiet')+B('journal:saves','Saves','quiet')+'</div>','narrow')
+ '<p class="muted">Choose Unspoken Feelings on the title screen to explore dates separately. During a story, the Dates button opens scenes with your current partner. Sometimes your date has a surprise for you. Open it to see their note, ask why they chose it or politely decline. Kept gifts appear in Journal → Bonds. Look for Give a gift during a quiet moment. You can give one per person per episode. Remember &amp; return keeps a date’s gift in Journal → Bonds. Read their message later in Phone → Chats. Select Korean for voiced specials and selected story lines. Other story clips use the original English audio. Tap Cinema to play a conversation one line at a time. Drag to explore the scenery. Tap the eye to switch between portraits and a clear view of the location. Tap the pink play button for a shared activity. Choose Interact to dance, pose or walk with your date. Shared moments unfold as illustrated scenes. Pause or replay a moment beside the camera controls. Walk with A and D or the arrow buttons. Press 1–6 to choose, J for your journal and Esc to exit. Voices play on selected lines. All dialogue is captioned.</p><div class="aboutBtns">'+B('about','About the game','quiet')+B('journal:saves','Saves','quiet')+'</div>','narrow')
 }
 function about(){
  panelUI('about','Between Takes','<div class="mini">3.4 · Illustrated Edition</div><p class="bio">A game by <strong>Konlavach Mengsuwan</strong></p><p>Choose your character, your work and the people you get close to. Play 16 episodes from the rooftop in Seoul to the first train out of Busan. Each premiere ending carries into a different reunion one year later.</p><p class="muted">All characters are fictional adults. The story includes romantic intimacy, workplace pressure and a breach of privacy. Locations in Korea and Thailand are illustrated interpretations.</p><p class="muted">Original art created with ImageGen. Selected Korean and English lines, sound effects and instrumental score created with Sound. Type set in Manrope, Cormorant Garamond and Pinyon Script. Messages and calls are fictional and take place entirely inside the game. Your saves stay on this device unless you export them.</p>'+B('close','Back to the game','secondary fill'),'narrow')
@@ -6222,6 +6614,7 @@ function action(rawKey){
  if(['start','busan','resume','begin','startOver','sequel','load','choice','jump'].includes(k))soundMix.unlock();
  if(k==='mobile'&&v==='reply')soundMix.sound(w==='promise'||w==='office'||w==='last'||w==='market'?'chirp':'ping',.49);
  switch(k){
+ case 'surprise':surprises.action(v,w);break;
  case 'gift':gifting.action(v,w);break;
  case 'us':unspoken.action(v,w);break;
  case 'mobile':phoneAction(rawKey);break;
