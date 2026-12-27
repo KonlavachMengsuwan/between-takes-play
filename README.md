@@ -24,4 +24,22 @@ Open the link on a phone or laptop. You can play without signing in or installin
 
 **Keep your story.** Progress stays in this browser on this device. To move from a different edition, open **Journal → Saves → Export** in the old copy, then import that profile from the profile picker here. Save a backup before clearing site data.
 
-**Credits.** Game maker Konlavach Mengsuwan. All characters are fictional adults. The story includes a private recording, workplace pressure and consensual romance. Illustrations were made with ImageGen and audio with Sound. The font licenses are included in the game.
+## Share the posters
+
+*When the cameras stop, who will you fall for?*
+
+<p align="center">
+  <a href="https://konlavachmengsuwan.github.io/between-takes-play/posters/Between-Takes-3.4-Poster.jpg"><img src="posters/Between-Takes-3.4-Poster.jpg" width="44%" alt="Between Takes 3.4 poster showing a couple above the Seoul skyline at sunset"></a>
+  &nbsp;
+  <a href="https://konlavachmengsuwan.github.io/between-takes-play/posters/Between-Takes-3.4-Story.jpg"><img src="posters/Between-Takes-3.4-Story.jpg" width="37%" alt="Vertical Story poster with the couple, city lights and a QR code to play"></a>
+</p>
+
+- **[Full-size poster](https://konlavachmengsuwan.github.io/between-takes-play/posters/Between-Takes-3.4-Poster.jpg)** · JPG, 2048 × 3072. Share it in a chat or print a copy.
+- **[Story poster](https://konlavachmengsuwan.github.io/between-takes-play/posters/Between-Takes-3.4-Story.jpg)** · JPG, 1080 × 1920. Sized for Instagram Stories and WhatsApp Status.
+- **[Clickable PDF](https://konlavachmengsuwan.github.io/between-takes-play/posters/Between-Takes-3.4-Poster.pdf)** · On a phone, tap the link or QR code in the PDF to play.
+
+Every poster includes a QR code and the [game link](https://konlavachmengsuwan.github.io/between-takes-play/).
+
+## Credits
+
+Game maker Konlavach Mengsuwan. All characters are fictional adults. The story includes a private recording, workplace pressure and consensual romance. Illustrations were made with ImageGen and audio with Sound. The font licenses are included in the game.
