@@ -106,7 +106,7 @@
     find('.bt-info').textContent=ready?'All stories, illustrations, music and voices are saved on this device.':
       !available?'Open the game link in Safari or Chrome with website storage enabled.':
       paused?(reason==='space'?'Free some device storage, then try again.':'Check your connection and allow website storage. You can resume the download here.'):
-      'Keep the game open while about 28 MB downloads. You can play in the meantime.';
+      'Leave the game open to save about 30 MB for offline play. You can play while it downloads.';
     document.documentElement.dataset.offline=next;
   }
   function askWorker(){

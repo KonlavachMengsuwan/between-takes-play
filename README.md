@@ -1,6 +1,6 @@
 # Between Takes
 
-**3.4 · Illustrated Edition** &nbsp; / &nbsp; An interactive romance by **Konlavach Mengsuwan**
+**3.5 · Falling for You** &nbsp; / &nbsp; An interactive romance by **Konlavach Mengsuwan**
 
 [![An illustrated couple against the Seoul skyline at dusk. Select the cover to play Between Takes.](preview.jpg)](https://konlavachmengsuwan.github.io/between-takes-play/)
 
@@ -14,6 +14,7 @@ Open the link on a phone or laptop. You can play without signing in or installin
 | --- | --- |
 | **Start story** | Choose your style, career and dating preferences. Follow a recording from Seoul to Bangkok. |
 | **Start in Busan** | Choose what happened a year ago, then find out who is waiting at the station. |
+| **Falling for You** | Pick a character, choose **New spark**, **In love** or **Friends**, then try an activity or tap **Surprise me**. |
 | **Unspoken Feelings** | Try one of 12 standalone dates. For an afternoon under the cherry blossoms, select **Jiho → Petal by petal**. |
 
 <p align="center">
@@ -21,6 +22,31 @@ Open the link on a phone or laptop. You can play without signing in or installin
   <br>
   <strong>Scan to play on your phone</strong>
 </p>
+
+## Falling for You
+
+Jiho has found a karaoke booth above a record shop. There’s just one problem. Neither of you wants to sing the high note.
+
+<p align="center">
+  <img src="stills/jiho-invitation.jpg" width="31%" alt="Jiho invites you to karaoke in Seoul">
+  <img src="stills/activities.jpg" width="31%" alt="Six illustrated activities and the cast picker">
+  <img src="stills/mira-bakery.jpg" width="31%" alt="A quiet moment with Mira after sharing a berry cake">
+</p>
+
+**In the story**, tap the incoming message or check **Phone → Chats**. A playful reply can change a later invitation. Each person suggests a favorite activity first. Go together, ask for a little more time within the episode, or say no without losing points. All messages arrive inside the game as the story advances.
+
+| Who’s asking? | What you do together |
+| --- | --- |
+| Jiho | Pick a ballad or pop song and match six notes in the karaoke booth. |
+| Mira | Choose the icing and place four toppings on a cake. |
+| Doyun | Find a view from the roof, adjust the focus and take a photograph. |
+| Haeun | Thread six beads and choose a charm for your bracelet. |
+| Niran | Choose a filling, pinch the folds and steam dumplings. |
+| Mali | Compose a four-note melody and listen to your duet. |
+
+Choose **Finish together** on a story outing to keep the moment in **Journal → Bonds**. Check your phone afterward. Someone might still be thinking about that last chocolate curl.
+
+**For a quick date**, open **Falling for You** on the title screen. All six activities work with any of the six characters. Try **Mira → In love → Decorate a cake**. These previews leave your story and save slots untouched. You can play with the sound off. The game never needs your microphone or camera.
 
 ## A surprise for you
 
@@ -53,13 +79,13 @@ Open [Between Takes](https://konlavachmengsuwan.github.io/between-takes-play/) i
 | [iPhone or iPad](https://support.apple.com/guide/iphone/open-as-web-app-iphea86e5236/ios) | In Safari, tap **Share → Add to Home Screen**. Turn on **Open as Web App** if shown, then tap **Add**. |
 | [Android](https://support.google.com/chrome/answer/9658361?co=GENIE.Platform%3DAndroid&hl=en) | In Chrome, tap **⋮ → Install and create shortcut → Install**. Some versions show **Add to Home screen** first. |
 
-**Before going offline**, open the new icon once while connected. Keep the game open until the title screen says **Ready offline**. You can play while the stories, illustrations, voices and music download (about 28 MB). If the download pauses, reconnect and tap the status to retry.
+**Before going offline**, open the new icon once while connected. Keep the game open until the title screen says **Ready offline**. You can play while the stories, illustrations, voices and music download (about 30 MB). If the download pauses, reconnect and tap the status to retry.
 
 **Keep your story.** Progress stays on your device. Some phones keep browser and home-screen saves separate. To move a profile, use **Journal → Saves → Export** in the original game. Open the profile menu on the app’s title screen and choose **Import**. Back up your progress before clearing site data or removing the app.
 
 **Already installed?** Open the game online and give it a moment to update. Close all Between Takes tabs and windows, then reopen it. You can keep your existing saves.
 
-## Share the posters
+## Share the original 3.4 posters
 
 *When the cameras stop, who will you fall for?*
 
@@ -73,7 +99,7 @@ Open [Between Takes](https://konlavachmengsuwan.github.io/between-takes-play/) i
 - **[Story poster](https://konlavachmengsuwan.github.io/between-takes-play/posters/Between-Takes-3.4-Story.jpg)** · JPG, 1080 × 1920. Sized for Instagram Stories and WhatsApp Status.
 - **[Clickable PDF](https://konlavachmengsuwan.github.io/between-takes-play/posters/Between-Takes-3.4-Poster.pdf)** · On a phone, tap the link or QR code in the PDF to play.
 
-Every poster includes a QR code and the [game link](https://konlavachmengsuwan.github.io/between-takes-play/).
+The QR code on each poster still opens the latest edition at the [same game link](https://konlavachmengsuwan.github.io/between-takes-play/).
 
 ## Credits
 
